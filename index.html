@@ -43,7 +43,7 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .dp{display:flex;gap:10px;font-size:14px;color:var(--tx2);padding:4px 0}
 .dp .dpd{min-width:52px;font-weight:600;color:var(--tx)}
 .targetes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tg{background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;min-height:122px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.tg{background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;min-height:106px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .tg.ample{grid-column:1/-1;min-height:96px}
 .tg .nom{font-weight:600;font-size:16px;margin-top:6px}
 .tg .n{font-size:30px;font-weight:700;line-height:1;margin-top:auto}
@@ -73,7 +73,7 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .est.on{color:var(--estrela)}
 .subs{background:var(--sup);padding-bottom:4px}
 .subs>.sw-wrap{border-top:0}
-.sub{display:flex;gap:9px;align-items:center;padding:6px 14px 6px 30px;font-size:15px;min-height:38px}
+.sub{display:flex;gap:9px;align-items:center;padding:2px 14px 2px 30px;font-size:15px;min-height:30px}
 .sub::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tx3);flex:none}
 .sub .st{flex:1;min-width:0;overflow-wrap:anywhere}
 .sub.fet .st{color:var(--tx3)}
@@ -146,7 +146,11 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .sw-wrap.prou .sw-fons{opacity:1}
 .mov{position:relative;background:var(--sup)}
 .dreta{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;min-height:24px}
-.it.imp{background:#FFF4DE;box-shadow:inset 4px 0 0 var(--estrela)}
+.it.imp{background:#FFF4DE;box-shadow:inset 4px 0 0 var(--estrela),inset 0 -1px 0 #E6C385,inset 0 1px 0 #E6C385}
+.tx .xip{margin-left:6px;vertical-align:1px;font-weight:400}
+.xip.limit.prop{background:#FAEEDA;color:#854F0B}
+.xip.limit.passat{background:#FCEBEB;color:#A32D2D}
+.de-pare{font-size:12.5px;color:var(--tx2)}
 .it.imp .tx{color:#4A2E00}
 .it.passat .tx,.it.passat .dia b{color:var(--tx3)}
 .hora{color:var(--tx2);font-weight:400}
@@ -266,13 +270,15 @@ function compteLlarg(it) {
 
 /* ---------- Estat ---------- */
 function estatBuit() {
-  return {v:1, updatedAt:0, huiActiu:false, persones:[],
+  return {v:1, updatedAt:0, huiActiu:false, fixos:['Elena','Uni'],
     grups:{pendent:[{id:'g-personal', nom:'Personal'}], hui:[]}, items:[], fetes:[]};
 }
 function normalitzar(s) {
   const b = estatBuit(); s = Object.assign(b, s);
   s.grups = Object.assign(estatBuit().grups, s.grups || {});
-  for (const k of ['items','fetes','persones']) if (!Array.isArray(s[k])) s[k] = [];
+  for (const k of ['items','fetes']) if (!Array.isArray(s[k])) s[k] = [];
+  if (!Array.isArray(s.fixos)) s.fixos = ['Elena','Uni'];
+  delete s.persones;
   return s;
 }
 function carregar() {
@@ -295,6 +301,10 @@ function netejar() {
     }
     return true;
   });
+  for (const it of S.items) if ((it.subs || []).some(s => s.fet)) {
+    for (const s of it.subs.filter(s => s.fet)) S.fetes.push(subFeta(it, s));
+    it.subs = it.subs.filter(s => !s.fet); canvi = true;
+  }
   const limit = Date.now() - DIES_HISTORIAL * 864e5, n = S.fetes.length;
   S.fetes = S.fetes.filter(f => f.completatEl >= limit);
   if (S.fetes.length !== n) canvi = true;
@@ -303,14 +313,27 @@ function netejar() {
 
 const itemsDe = s => S.items.filter(i => i.s === s);
 const grupsDe = s => S.grups[s] || [];
-const ordenar = its => [...its].sort((a,b) => (b.imp?1:0) - (a.imp?1:0) || (a.creat||0) - (b.creat||0));
+const ordenar = its => [...its].sort((a,b) => (a.creat||0) - (b.creat||0));
 const ordenarCal = its => [...its].sort((a,b) => (a.data||'').localeCompare(b.data||'') || (a.hora||'').localeCompare(b.hora||'') || (a.creat||0)-(b.creat||0));
 function proximes(n) { const h = avui(); return ordenarCal(itemsDe('calendari').filter(i => i.data && (i.fi || i.data) >= h)).slice(0, n); }
 function grupEquivalent(sVella, gVell, sNova) {
   const gs = grupsDe(sNova); const nom = grupsDe(sVella).find(g => g.id === gVell)?.nom;
   return (gs.find(g => g.nom === nom) || gs[0])?.id || null;
 }
-const persones = () => [...new Set([...S.items, ...S.fetes].flatMap(i => i.resp || []))].sort((a,b) => a.localeCompare(b));
+const subFeta = (it, s) => ({id:s.id, t:s.t, s:it.s, g:it.g, sub:{...s, fet:false}, pare:it.id, pareT:it.t, completatEl:Date.now(), motiu:'fet'});
+function completarSub(it, sid, jaAbans) {
+  const i = (it.subs || []).findIndex(x => x.id === sid); if (i < 0) return;
+  if (!jaAbans) abans(); const [s] = it.subs.splice(i, 1); S.fetes.push(subFeta(it, s));
+  desar(); render(); toast(`${s.t}: fet`, {desfer:true});
+  if (!it.subs.length) setTimeout(() => toast('Totes les subtasques fetes', {accio:{text:'Completa-ho', fn:() => completar(it.id)}}), 1400);
+}
+function xipLimit(it) {
+  if (!it.limit || it.s === 'calendari') return '';
+  const d = parseD(it.limit), n = Math.round((d - parseD(avui())) / 864e5);
+  const t = n === 0 ? 'fins hui' : n === 1 ? 'fins demà' : n > 1 && n < 7 ? `fins ${DS[d.getDay()]} ${d.getDate()}` : `fins ${d.getDate()} ${MESOS_C[d.getMonth()]}`;
+  return `<span class="xip limit${n < 0 ? ' passat' : n <= 2 ? ' prop' : ''}">${I('clock','mini')}${t}</span>`;
+}
+const xipsTitol = it => (it.resp || []).map(xipPersona).join('') + xipLimit(it);
 let calMode = localStorage.getItem('coses.calmode') || 'llista';
 function colorPersona(p) { let h = 0; for (const c of p) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS_P[h % COLORS_P.length]; }
 const xipPersona = p => { const [b,t] = colorPersona(p); return `<span class="xip" style="background:${b};color:${t}">${I('user','mini')}${esc(p)}</span>`; };
@@ -347,11 +370,8 @@ function rInici() {
   return h;
 }
 function rTargeta(k, ample) {
-  const sc = SECCIONS[k], its = itemsDe(k); let sub;
-  if (sc.tipus === 'tasques') { const imp = its.filter(i => i.imp).length; sub = imp ? `${imp} important${imp > 1 ? 's' : ''}` : 'pendents'; }
-  else if (k === 'calendari') { const m = avui().slice(0, 7); sub = `${its.filter(i => (i.data||'').slice(0, 7) === m).length} aquest mes`; }
-  else sub = its.length === 1 ? 'cosa' : 'coses';
-  return `<button class="tg c-${sc.color}${ample ? ' ample' : ''}" data-a="sec" data-s="${k}">${I(sc.icona)}<span class="nom">${sc.nom}</span><span class="n">${its.length}</span><span class="sub">${sub}</span></button>`;
+  const sc = SECCIONS[k], its = itemsDe(k);
+  return `<button class="tg c-${sc.color}${ample ? ' ample' : ''}" data-a="sec" data-s="${k}">${I(sc.icona)}<span class="nom">${sc.nom}</span><span class="n">${its.length}</span></button>`;
 }
 
 /* ---------- Secció ---------- */
@@ -363,10 +383,9 @@ function rSeccio() {
   if (vista.filtre && !pers.includes(vista.filtre)) vista.filtre = '';
   if (vista.filtre) its = its.filter(i => (i.resp || []).includes(vista.filtre));
   if (tasques && vista.imp) its = its.filter(i => i.imp);
-  const nf = S.fetes.filter(f => f.s === id).length;
   let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>${I(sc.icona)}${sc.nom}</h1>
     ${cal ? `<button class="bi" data-a="cal-mode" aria-label="${calMode === 'mes' ? 'Veure com a llista' : 'Veure com a calendari'}">${I(calMode === 'mes' ? 'listview' : 'grid')}</button>` : ''}
-    <button class="bi" data-a="fetes" aria-label="Completades">${I('history')}${nf ? `<span class="bombolla">${nf}</span>` : ''}</button>
+    <button class="bi" data-a="fetes" aria-label="Completades">${I('history')}</button>
     <button class="bi" data-a="menu" aria-label="Més opcions">${I('dots')}</button></div>`;
   if (tasques || pers.length) h += `<div class="filtres">${tasques ? `<button class="fx${vista.imp ? ' on' : ''}" data-a="nomes-imp">${I('star','mini ple')} Destacades</button>` : ''}${pers.map(p => `<button class="fx${vista.filtre === p ? ' on' : ''}" data-a="filtre" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;
   if (cal && calMode === 'mes') h += rMesGrid(its);
@@ -375,7 +394,7 @@ function rSeccio() {
   else if (cal) h += rCalendari(its);
   else h += `<div class="llista">${ordenar(its).map(rItem).join('')}</div>`;
   if (its.length) h += `<p class="pista-sw">Llisca una cosa cap a l'esquerra per a marcar-la com a feta.</p>`;
-  h += `<button class="enllac" data-a="fetes">${I('history')} Completades dels últims ${DIES_HISTORIAL} dies (${nf})</button>`;
+  h += `<button class="enllac" data-a="fetes">${I('history')} Completades dels últims ${DIES_HISTORIAL} dies</button>`;
   h += `<button class="fab" data-a="nou" aria-label="Afegeix">${I('plus')}</button>`;
   return h;
 }
@@ -394,28 +413,24 @@ function rTasques(id, its) {
 }
 function botoSubs(it) {
   const subs = it.subs || []; if (!subs.length) return '';
-  const f = subs.filter(s => s.fet).length;
-  return `<button class="xip${f === subs.length ? ' ple' : ''}" data-a="plega" data-id="${it.id}" aria-label="Subtasques">${I('list','mini')}${f}/${subs.length}${I(it.obert ? 'up' : 'down','mini')}</button>`;
+  return `<button class="xip" data-a="plega" data-id="${it.id}" aria-label="${subs.length} subtasques pendents">${I('list','mini')}${subs.length}${I(it.obert ? 'up' : 'down','mini')}</button>`;
 }
 function botoComp(c, attrs) {
   if (!c) return ''; const ple = c.n >= c.de;
   return `<button class="xip${ple ? ' ple' : ''}" ${attrs} aria-label="Suma un">${c.n}/${c.de}${ple ? I('check','mini') : I('plus','mini')}</button>`;
 }
 function rSota(it) {
-  let m = it.nota ? `<div class="nota">${esc(it.nota)}</div>` : '';
-  if ((it.resp || []).length) m += `<div class="meta">${it.resp.map(xipPersona).join('')}</div>`;
-  return m;
+  return it.nota ? `<div class="nota">${esc(it.nota)}</div>` : '';
 }
 function rSubs(it) {
   if (!it.obert || !(it.subs || []).length) return '';
-  const subs = [...it.subs].sort((a,b) => (a.fet?1:0) - (b.fet?1:0));
-  return `<div class="subs">${subs.map(s => `<div class="sw-wrap" data-sw="sub" data-id="${it.id}" data-sub="${s.id}"><div class="sw-fons${s.fet ? ' desf' : ''}">${s.fet ? I('undo') + ' Pendent' : I('check') + ' Fet'}</div><div class="sub mov${s.fet ? ' fet' : ''}"><span class="st">${esc(s.t)}</span>${botoComp(s.comp, `data-a="sub-mes" data-id="${it.id}" data-sub="${s.id}"`)}${s.fet ? I('check','mini fet-ic') : ''}</div></div>`).join('')}</div>`;
+  return `<div class="subs">${it.subs.map(s => `<div class="sw-wrap" data-sw="sub" data-id="${it.id}" data-sub="${s.id}"><div class="sw-fons">${I('check')} Fet</div><div class="sub mov"><span class="st">${esc(s.t)}</span>${botoComp(s.comp, `data-a="sub-mes" data-id="${it.id}" data-sub="${s.id}"`)}</div></div>`).join('')}</div>`;
 }
 function rItem(it) {
   if (it.s === 'calendari') return rEsdev(it);
   const tasques = SECCIONS[it.s].tipus === 'tasques';
   return `<div class="sw-wrap" data-sw="item" data-id="${it.id}"><div class="sw-fons">${I('check')} Fet</div><div class="it mov${it.imp ? ' imp' : ''}">
-    <div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}</div>${rSota(it)}</div>
+    <div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}${xipsTitol(it)}</div>${rSota(it)}</div>
     <div class="dreta">${botoSubs(it)}${botoComp(it.comp, `data-a="mes" data-id="${it.id}"`)}${tasques ? `<button class="est${it.imp ? ' on' : ''}" data-a="imp" data-id="${it.id}" aria-label="Destacada">${I('star', it.imp ? 'ple' : '')}</button>` : ''}</div></div></div>${rSubs(it)}`;
 }
 function rEsdev(it, passat) {
@@ -423,7 +438,7 @@ function rEsdev(it, passat) {
   const dia = f ? `<div class="dia rang"><b>${d.getDate()}–${f.getDate()}</b><small>${f.getMonth() === d.getMonth() ? DS[d.getDay()] + '–' + DS[f.getDay()] : MESOS_C[d.getMonth()] + '–' + MESOS_C[f.getMonth()]}</small></div>`
                 : `<div class="dia"><b>${d.getDate()}</b><small>${DS[d.getDay()]}</small></div>`;
   return `<div class="sw-wrap"${passat ? '' : ` data-sw="item" data-id="${it.id}"`}><div class="sw-fons">${I('check')} Fet</div><div class="it mov${passat ? ' passat' : ''}">${dia}
-    <div class="cos"${passat ? '' : ` data-a="obrir" data-id="${it.id}"`}><div class="tx">${esc(it.t)}${it.hora ? `<span class="hora"> · ${esc(it.hora)}</span>` : ''}</div>${rSota(it)}</div>
+    <div class="cos"${passat ? '' : ` data-a="obrir" data-id="${it.id}"`}><div class="tx">${esc(it.t)}${it.hora ? `<span class="hora"> · ${esc(it.hora)}</span>` : ''}${xipsTitol(it)}</div>${rSota(it)}</div>
     <div class="dreta">${passat ? '<span class="compte">Passat</span>' : botoSubs(it) + botoComp(it.comp, `data-a="mes" data-id="${it.id}"`) + (c ? `<span class="compte ${c.cls}">${c.t}</span>` : '')}</div></div></div>${passat ? '' : rSubs(it)}`;
 }
 function rMesGrid(its) {
@@ -467,7 +482,7 @@ function rFetes() {
     const n = Math.floor((Date.now() - f.completatEl) / 864e5), queden = Math.max(1, DIES_HISTORIAL - n);
     const quan = n <= 0 ? 'hui' : n === 1 ? 'ahir' : `fa ${n} dies`;
     const com = f.motiu === 'eliminat' ? `Eliminat ${quan}` : f.motiu === 'passat' ? 'Data passada' : `Fet ${quan}`;
-    return `<div class="it fet-r"><div class="cos"><div class="tx">${esc(f.t)}</div><div class="meta"><span class="xip">${com}</span>${f.s === 'calendari' && f.data ? `<span class="xip">${dataText(f)}</span>` : ''}<span class="xip">S'esborra en ${queden} ${queden === 1 ? 'dia' : 'dies'}</span></div></div>
+    return `<div class="it fet-r"><div class="cos"><div class="tx">${esc(f.t)}</div>${f.sub ? `<div class="de-pare">Subtasca de «${esc(f.pareT || '')}»</div>` : ''}<div class="meta"><span class="xip">${com}</span>${f.s === 'calendari' && f.data ? `<span class="xip">${dataText(f)}</span>` : ''}<span class="xip">S'esborra en ${queden} ${queden === 1 ? 'dia' : 'dies'}</span></div></div>
       <button class="bi petit" data-a="restaura" data-id="${f.id}" aria-label="Restaura">${I('undo')}</button>
       <button class="bi petit" data-a="esborra" data-id="${f.id}" aria-label="Esborra per sempre">${I('trash')}</button></div>`;
   }).join('')}</div>`;
@@ -502,6 +517,9 @@ function rAjustos() {
   let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>Ajustos</h1></div>`;
   h += `<div class="etq">Carpeta Hui</div><div class="camp"><label class="fila"><span class="lb">Mostra la carpeta Hui</span><input type="checkbox" class="sw" id="sw-hui" ${S.huiActiu ? 'checked' : ''}></label></div>
     <p class="desc">Una carpeta com Pendent per a organitzar un dia concret. Quan la desactives, pots tornar el que quede a Pendent.</p>`;
+  h += `<div class="etq">Responsables fixos</div><div class="camp">${S.fixos.length ? `<div class="persones">${S.fixos.map(p => { const [b,t] = colorPersona(p); return `<button class="pp" style="background:${b};color:${t}" data-a="fix-x" data-p="${esc(p)}" aria-label="Lleva ${esc(p)}">${esc(p)} ${I('x','mini')}</button>`; }).join('')}</div>` : ''}
+    <div class="fila"><input class="ampli" id="in-fix" placeholder="Afegeix un nom fix" enterkeyhint="done" autocomplete="off"><button class="bi petit" data-a="fix-nou" aria-label="Afegeix">${I('plus')}</button></div></div>
+    <p class="desc">Són els noms que sempre et surten per a triar. Qualsevol altre nom el pots escriure a la cosa i només es veurà allí.</p>`;
   h += `<div class="etq">Còpia a Google Drive</div><div class="camp">`;
   if (!drive.url) {
     h += `<div class="fila"><input class="ampli" id="in-url" placeholder="Enllaç de l'Apps Script (https://script.google.com/…)" autocomplete="off" autocapitalize="off"></div>
@@ -557,12 +575,14 @@ function rEditor() {
       <label class="fila"><span class="lb">Hora (opcional)</span><input type="time" data-f="hora" value="${esc(ed.hora)}"></label></div>`;
   if (sc.tipus === 'tasques') h += `<div class="camp"><label class="fila"><span class="lb" style="display:flex;align-items:center;gap:8px;color:var(--estrela)">${I('star','ple')}<span style="color:var(--tx)">Important</span></span><input type="checkbox" class="sw" data-f="imp" ${ed.imp ? 'checked' : ''}></label></div>`;
   h += `<div class="camp"><textarea data-f="nota" rows="1" placeholder="Nota (opcional)">${esc(ed.nota)}</textarea></div>`;
+  // Dia límit
+  if (sc.tipus !== 'calendari') h += `<div class="etq">Dia</div><div class="camp"><label class="fila"><span class="lb">Fer-ho abans del</span><input type="date" data-f="limit" value="${esc(ed.limit || '')}"></label>${ed.limit ? `<button class="fila perill-t" data-a="ed-limit-off">${I('x')} Sense dia</button>` : ''}</div>`;
   // Responsables
-  const totes = [...new Set([...persones(), ...ed.resp])];
+  const totes = [...new Set([...S.fixos, ...ed.resp])];
   h += `<div class="etq">Responsable</div><div class="camp">${totes.length ? `<div class="persones">${totes.map(p => { const [b,t] = colorPersona(p); const on = ed.resp.includes(p); return `<button class="pp${on ? '' : ' off'}" style="background:${b};color:${t}" data-a="ed-resp" data-p="${esc(p)}">${on ? I('check','mini') : ''}${esc(p)}</button>`; }).join('')}</div>` : ''}
     <div class="fila"><input class="ampli" id="ed-npers" placeholder="Escriu un nom" enterkeyhint="done" autocomplete="off"><button class="bi petit" data-a="ed-pers-afegir" aria-label="Afegeix">${I('plus')}</button></div></div>`;
   // Subtasques
-  h += `<div class="etq">Subtasques</div><div class="camp">${ed.subs.map(s => `<div class="fila"><button class="ck sm${s.fet ? ' fet' : ''}" style="--cf:var(--ok)" data-a="ed-sub-fet" data-sub="${s.id}" aria-label="Feta">${s.fet ? I('check','mini') : ''}</button><input class="ampli" data-subt="${s.id}" value="${esc(s.t)}"><button class="xip${s.comp ? '' : ' buida'}" data-a="ed-sub-comp" data-sub="${s.id}" aria-label="Comptador">${s.comp ? `${s.comp.n}/${s.comp.de}` : I('plus','mini') + 'nº'}</button><button class="bi petit" data-a="ed-sub-x" data-sub="${s.id}" aria-label="Treu">${I('x')}</button></div>${ed._subObert === s.id && s.comp ? `<div class="fila" style="padding-left:28px"><span class="lb" style="color:var(--tx2)">Fets</span><button class="bi petit" data-a="ed-scomp" data-d="-1" data-sub="${s.id}" aria-label="Resta">−</button><b style="min-width:22px;text-align:center">${s.comp.n}</b><span style="color:var(--tx2)">de</span><input type="number" inputmode="numeric" min="1" class="num" data-subde="${s.id}" value="${s.comp.de}"><button class="bi petit" data-a="ed-scomp" data-d="1" data-sub="${s.id}" aria-label="Suma">+</button><button class="bi petit" data-a="ed-scomp-off" data-sub="${s.id}" aria-label="Treu el comptador">${I('trash')}</button></div>` : ''}`).join('')}
+  h += `<div class="etq">Subtasques</div><div class="camp">${ed.subs.map(s => `<div class="fila"><span style="width:6px;height:6px;border-radius:3px;background:var(--tx2);flex:none;margin:0 4px"></span><input class="ampli" data-subt="${s.id}" value="${esc(s.t)}"><button class="xip${s.comp ? '' : ' buida'}" data-a="ed-sub-comp" data-sub="${s.id}" aria-label="Comptador">${s.comp ? `${s.comp.n}/${s.comp.de}` : I('plus','mini') + 'nº'}</button><button class="bi petit" data-a="ed-sub-x" data-sub="${s.id}" aria-label="Treu">${I('x')}</button></div>${ed._subObert === s.id && s.comp ? `<div class="fila" style="padding-left:28px"><span class="lb" style="color:var(--tx2)">Fets</span><button class="bi petit" data-a="ed-scomp" data-d="-1" data-sub="${s.id}" aria-label="Resta">−</button><b style="min-width:22px;text-align:center">${s.comp.n}</b><span style="color:var(--tx2)">de</span><input type="number" inputmode="numeric" min="1" class="num" data-subde="${s.id}" value="${s.comp.de}"><button class="bi petit" data-a="ed-scomp" data-d="1" data-sub="${s.id}" aria-label="Suma">+</button><button class="bi petit" data-a="ed-scomp-off" data-sub="${s.id}" aria-label="Treu el comptador">${I('trash')}</button></div>` : ''}`).join('')}
     <div class="fila"><input class="ampli" id="ed-nsub" placeholder="Afegeix una subtasca" enterkeyhint="done"><button class="bi petit" data-a="ed-sub-afegir" aria-label="Afegeix subtasca">${I('plus')}</button></div></div>`;
   // Comptador
   h += `<div class="etq">Comptador</div><div class="camp">`;
@@ -589,6 +609,8 @@ function desaEditor() {
   it.subs = it.subs.map(s => ({...s, t:(s.t || '').trim()})).filter(s => s.t);
   if (it.s === 'calendari') { if (it.fi && it.fi < it.data) [it.data, it.fi] = [it.fi, it.data]; if (it.fi === it.data) it.fi = ''; }
   else { it.data = ''; it.fi = ''; it.hora = ''; }
+  if (it.s === 'calendari' || !it.limit) delete it.limit;
+  const subsFetes = it.subs.filter(s => s.fet); it.subs = it.subs.filter(s => !s.fet);
   if (SECCIONS[it.s].tipus !== 'tasques') { it.g = null; it.imp = false; }
   let msg = 'Desat';
   if (ed._nou) { it.id = uid(); it.creat = Date.now(); S.items.push(it); msg = 'Afegit a ' + SECCIONS[it.s].nom; }
@@ -596,6 +618,7 @@ function desaEditor() {
     const i = S.items.findIndex(x => x.id === it.id); const vella = S.items[i]?.s;
     if (i >= 0) S.items[i] = it; if (vella && vella !== it.s) msg = 'Mogut a ' + SECCIONS[it.s].nom;
   }
+  for (const s of subsFetes) S.fetes.push(subFeta(it, s));
   desar(); tancarFull(); render(); toast(msg, {desfer:true});
 }
 
@@ -623,7 +646,17 @@ function completar(id, motiu = 'fet') {
 function restaurar(id) {
   const i = S.fetes.findIndex(x => x.id === id); if (i < 0) return;
   abans();
-  const [f] = S.fetes.splice(i, 1); const motiu = f.motiu; delete f.completatEl; delete f.motiu;
+  const [f] = S.fetes.splice(i, 1);
+  if (f.sub) {
+    const s = {...f.sub, fet:false}; if (s.comp && s.comp.n >= s.comp.de) s.comp.n = s.comp.de - 1;
+    const pare = S.items.find(x => x.id === f.pare);
+    if (pare) { pare.subs = [...(pare.subs || []), s]; pare.obert = true; desar(); render(); toast(`Restaurada dins de «${pare.t}»`, {desfer:true}); return; }
+    let sec = f.s; if (!SECCIONS[sec] || (sec === 'hui' && !S.huiActiu)) sec = 'pendent';
+    const g = SECCIONS[sec].tipus === 'tasques' ? (grupsDe(sec).some(x => x.id === f.g) ? f.g : grupsDe(sec)[0]?.id || null) : null;
+    S.items.push({id:s.id, s:sec, g, t:s.t, nota:'', imp:false, data: sec === 'calendari' ? avui() : '', fi:'', hora:'', resp:[], subs:[], comp:s.comp || null, creat:Date.now()});
+    desar(); render(); toast('Restaurat a ' + SECCIONS[sec].nom, {desfer:true}); return;
+  }
+  const motiu = f.motiu; delete f.completatEl; delete f.motiu;
   if (f.s === 'hui' && !S.huiActiu) { f.g = grupEquivalent('hui', f.g, 'pendent'); f.s = 'pendent'; }
   if (SECCIONS[f.s].tipus === 'tasques' && !grupsDe(f.s).some(g => g.id === f.g)) f.g = grupsDe(f.s)[0]?.id || null;
   if (motiu === 'passat') f.noAuto = true;
@@ -680,11 +713,13 @@ document.addEventListener('click', e => {
     case 'nou': obrirEditor(null, {s:vista.sec, g:b.dataset.g, data: vista.sec === 'calendari' && calMode === 'mes' ? (vista.diaSel || (vista.mesVist && !avui().startsWith(vista.mesVist) ? vista.mesVist + '-01' : '')) : ''}); break;
     case 'sub-mes': if (it) {
       const s = (it.subs || []).find(x => x.id === b.dataset.sub); if (!s?.comp) break;
-      if (s.comp.n >= s.comp.de) break;
-      abans(); s.comp.n++; if (s.comp.n >= s.comp.de) s.fet = true; desar(); render();
-      toast(s.fet ? `${s.t}: fet` : `${s.t}: ${s.comp.n} de ${s.comp.de}`, {desfer:true});
-      if (s.fet && it.subs.every(x => x.fet)) setTimeout(() => toast('Totes les subtasques fetes', {accio:{text:'Completa-ho', fn:() => completar(it.id)}}), 1200);
+      if (s.comp.n + 1 >= s.comp.de) { abans(); s.comp.n = s.comp.de; completarSub(it, s.id, true); break; }
+      abans(); s.comp.n++; desar(); render();
+      toast(`${s.t}: ${s.comp.n} de ${s.comp.de}`, {desfer:true});
       break; }
+    case 'ed-limit-off': ed.limit = ''; rEditor(); break;
+    case 'fix-nou': { const v = $('#in-fix').value.trim(); if (v && !S.fixos.includes(v)) { abans(); S.fixos.push(v); desar(); } render(); $('#in-fix')?.focus(); break; }
+    case 'fix-x': { abans(); S.fixos = S.fixos.filter(x => x !== b.dataset.p); desar(); render(); toast(`${b.dataset.p} ja no és fix`, {desfer:true}); break; }
     case 'ed-sub-comp': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (!s) break; if (!s.comp) { s.comp = {n:0, de:5}; ed._subObert = s.id; } else ed._subObert = ed._subObert === s.id ? null : s.id; rEditor(); break; }
     case 'ed-scomp': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (s?.comp) { s.comp.n = Math.max(0, s.comp.n + Number(b.dataset.d)); s.fet = s.comp.n >= s.comp.de; } rEditor(); break; }
     case 'ed-scomp-off': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (s) { delete s.comp; ed._subObert = null; } rEditor(); break; }
@@ -692,10 +727,6 @@ document.addEventListener('click', e => {
     case 'fet': b.classList.add('fet'); b.innerHTML = I('check','mini'); b.closest('.it')?.classList.add('sortint'); setTimeout(() => completar(id), 260); break;
     case 'imp': if (it) { abans(); it.imp = !it.imp; desar(); render(); } break;
     case 'plega': if (it) { it.obert = !it.obert; desar(); render(); } break;
-    case 'sub': if (it) {
-      abans(); const s = it.subs.find(x => x.id === b.dataset.sub); if (s) s.fet = !s.fet; desar(); render();
-      if (it.subs.every(x => x.fet)) toast('Totes les subtasques fetes', {accio:{text:'Completa-ho', fn:() => completar(it.id)}});
-      break; }
     case 'mes': if (it?.comp) {
       if (it.comp.n >= it.comp.de) { toast(`${it.comp.n}/${it.comp.de} · ja està complet`, {accio:{text:'Completa-ho', fn:() => completar(it.id)}}); break; }
       abans(); it.comp.n++; desar(); render();
@@ -721,7 +752,6 @@ document.addEventListener('click', e => {
     case 'ed-desa': desaEditor(); break;
     case 'ed-resp': { const p = b.dataset.p; ed.resp = ed.resp.includes(p) ? ed.resp.filter(x => x !== p) : [...ed.resp, p]; rEditor(); break; }
     case 'ed-pers-afegir': afegirPersonaEditor(); break;
-    case 'ed-sub-fet': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (s) s.fet = !s.fet; rEditor(); break; }
     case 'ed-sub-x': ed.subs = ed.subs.filter(x => x.id !== b.dataset.sub); rEditor(); break;
     case 'ed-sub-afegir': afegirSubEditor(); break;
     case 'ed-comp-on': ed.comp = {n:0, de:5}; rEditor(); break;
@@ -773,11 +803,9 @@ app.addEventListener('pointercancel', fiLliscament);
 function accioLliscament(w) {
   const id = w.dataset.id;
   if (w.dataset.sw === 'item') return completar(id);
-  const it = S.items.find(x => x.id === id); const s = it?.subs?.find(x => x.id === w.dataset.sub); if (!s) return;
-  abans(); s.fet = !s.fet; if (!s.fet && s.comp && s.comp.n >= s.comp.de) s.comp.n = s.comp.de - 1;
-  desar(); render(); toast(s.fet ? `${s.t}: fet` : `${s.t}: pendent`, {desfer:true});
-  if (s.fet && it.subs.every(x => x.fet)) setTimeout(() => toast('Totes les subtasques fetes', {accio:{text:'Completa-ho', fn:() => completar(it.id)}}), 1200);
+  const it = S.items.find(x => x.id === id); if (it) completarSub(it, w.dataset.sub);
 }
+app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'in-fix') { e.preventDefault(); app.querySelector('[data-a="fix-nou"]').click(); } });
 
 function afegirSubEditor() { const inp = $('#ed-nsub'); const v = inp.value.trim(); if (!v) return; ed.subs.push({id:uid(), t:v, fet:false}); rEditor(); $('#ed-nsub').focus(); }
 function afegirPersonaEditor() { const inp = $('#ed-npers'); const v = inp.value.trim(); if (!v) return; if (!ed.resp.includes(v)) ed.resp.push(v); rEditor(); }
@@ -793,7 +821,9 @@ capa.addEventListener('input', e => {
   if (f === 't') $('#ed-err')?.classList.remove('vis');
 });
 capa.addEventListener('change', e => {
-  const t = e.target; if (!ed || t.dataset.f !== 's') return;
+  const t = e.target; if (!ed) return;
+  if (t.dataset.f === 'limit') { ed.limit = t.value; rEditor(); return; }
+  if (t.dataset.f !== 's') return;
   const nova = t.value, vella = ed.s;
   ed.g = SECCIONS[nova].tipus === 'tasques' ? grupEquivalent(vella, ed.g, nova) : null;
   if (nova === 'calendari' && !ed.data) ed.data = avui();
