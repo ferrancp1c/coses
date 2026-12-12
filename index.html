@@ -144,6 +144,12 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .sw-fons.desf{background:var(--tx2)}
 .sw-wrap.lliscant .sw-fons{visibility:visible}
 .sw-wrap.prou .sw-fons{opacity:1}
+.sw-wrap{-webkit-touch-callout:none}
+.sw-fons.hui{background:#378ADD;justify-content:flex-start;padding-right:0;padding-left:22px}
+.sw-wrap.lliscant .sw-fons.hui{visibility:hidden}
+.sw-wrap.lliscant-d .sw-fons.hui{visibility:visible}
+.sw-wrap.arrossegant{z-index:5;background:var(--sup);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);transform:scale(1.03);border-top-color:transparent;transition:transform .15s,box-shadow .15s}
+.sw-wrap.arrossegant+.sw-wrap,.sw-wrap.arrossegant+.subs+.sw-wrap{border-top-color:transparent}
 .mov{position:relative;background:var(--sup)}
 .dreta{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;min-height:24px}
 .it.imp{background:#FFF4DE;box-shadow:inset 4px 0 0 var(--estrela),inset 0 -1px 0 #E6C385,inset 0 1px 0 #E6C385}
@@ -313,7 +319,7 @@ function netejar() {
 
 const itemsDe = s => S.items.filter(i => i.s === s);
 const grupsDe = s => S.grups[s] || [];
-const ordenar = its => [...its].sort((a,b) => (a.creat||0) - (b.creat||0));
+const ordenar = its => [...its].sort((a,b) => (a.ordre ?? a.creat ?? 0) - (b.ordre ?? b.creat ?? 0));
 const ordenarCal = its => [...its].sort((a,b) => (a.data||'').localeCompare(b.data||'') || (a.hora||'').localeCompare(b.hora||'') || (a.creat||0)-(b.creat||0));
 function proximes(n) { const h = avui(); return ordenarCal(itemsDe('calendari').filter(i => i.data && (i.fi || i.data) >= h)).slice(0, n); }
 function grupEquivalent(sVella, gVell, sNova) {
@@ -393,7 +399,7 @@ function rSeccio() {
   else if (!its.length) h += `<div class="buit">No hi ha res pendent ací. Toca + per afegir-hi alguna cosa.</div>`;
   else if (cal) h += rCalendari(its);
   else h += `<div class="llista">${ordenar(its).map(rItem).join('')}</div>`;
-  if (its.length) h += `<p class="pista-sw">Llisca una cosa cap a l'esquerra per a marcar-la com a feta.</p>`;
+  if (its.length) h += `<p class="pista-sw">${cal ? "Llisca una data cap a l'esquerra per a marcar-la com a feta." : `Llisca cap a l'esquerra per a marcar-la com a feta${id !== 'hui' ? ' o cap a la dreta per a copiar-la a Hui' : ''}. Mantín premut i arrossega per a canviar l'ordre.`}</p>`;
   h += `<button class="enllac" data-a="fetes">${I('history')} Completades dels últims ${DIES_HISTORIAL} dies</button>`;
   h += `<button class="fab" data-a="nou" aria-label="Afegeix">${I('plus')}</button>`;
   return h;
@@ -404,7 +410,7 @@ function rTasques(id, its) {
     const gi = ordenar(its.filter(i => i.g === g.id));
     if (filtrat && !gi.length) continue;
     h += `<div class="grup"><span>${esc(g.nom)}</span><button class="bi petit" data-a="nou" data-g="${g.id}" aria-label="Afegeix a ${esc(g.nom)}">${I('plus')}</button></div>
-      <div class="llista">${gi.map(rItem).join('') || '<div class="buit-g">Res pendent</div>'}</div>`;
+      <div class="llista" data-g="${g.id}">${gi.map(rItem).join('') || '<div class="buit-g">Res pendent</div>'}</div>`;
   }
   const sense = its.filter(i => !gs.some(g => g.id === i.g));
   if (sense.length) h += `<div class="grup"><span>Sense grup</span></div><div class="llista">${ordenar(sense).map(rItem).join('')}</div>`;
@@ -429,7 +435,8 @@ function rSubs(it) {
 function rItem(it) {
   if (it.s === 'calendari') return rEsdev(it);
   const tasques = SECCIONS[it.s].tipus === 'tasques';
-  return `<div class="sw-wrap" data-sw="item" data-id="${it.id}"><div class="sw-fons">${I('check')} Fet</div><div class="it mov${it.imp ? ' imp' : ''}">
+  const aHui = it.s !== 'hui';
+  return `<div class="sw-wrap" data-sw="item" data-id="${it.id}"${aHui ? ' data-hui="1"' : ''}>${aHui ? `<div class="sw-fons hui">${I('sun')} A Hui</div>` : ''}<div class="sw-fons">${I('check')} Fet</div><div class="it mov${it.imp ? ' imp' : ''}">
     <div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}${xipsTitol(it)}</div>${rSota(it)}</div>
     <div class="dreta">${botoSubs(it)}${botoComp(it.comp, `data-a="mes" data-id="${it.id}"`)}${tasques ? `<button class="est${it.imp ? ' on' : ''}" data-a="imp" data-id="${it.id}" aria-label="Destacada">${I('star', it.imp ? 'ple' : '')}</button>` : ''}</div></div></div>${rSubs(it)}`;
 }
@@ -616,6 +623,7 @@ function desaEditor() {
   if (ed._nou) { it.id = uid(); it.creat = Date.now(); S.items.push(it); msg = 'Afegit a ' + SECCIONS[it.s].nom; }
   else {
     const i = S.items.findIndex(x => x.id === it.id); const vella = S.items[i]?.s;
+    if (S.items[i] && (S.items[i].s !== it.s || S.items[i].g !== it.g)) delete it.ordre;
     if (i >= 0) S.items[i] = it; if (vella && vella !== it.s) msg = 'Mogut a ' + SECCIONS[it.s].nom;
   }
   for (const s of subsFetes) S.fetes.push(subFeta(it, s));
@@ -771,33 +779,104 @@ document.addEventListener('click', e => {
 /* ---------- Lliscar cap a l'esquerra per a completar ---------- */
 let ll = null, ultimLliscament = 0;
 const llindar = w => Math.min(110, w.offsetWidth * 0.3);
+const potArrossegar = () => vista.pantalla === 'seccio' && vista.sec !== 'calendari' && !vista.imp && !vista.filtre;
 app.addEventListener('pointerdown', e => {
   const w = e.target.closest('.sw-wrap[data-sw]');
-  if (!w || (e.pointerType === 'mouse' && e.button !== 0)) return;
-  ll = {w, el:w.querySelector(':scope > .mov'), x0:e.clientX, y0:e.clientY, dx:0, actiu:false, id:e.pointerId};
+  if (!w || ar || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  if (ll) clearTimeout(ll.timer);
+  ll = {w, el:w.querySelector(':scope > .mov'), x0:e.clientX, y0:e.clientY, dx:0, dir:0, actiu:false, id:e.pointerId};
+  if (w.dataset.sw === 'item' && potArrossegar()) { const s = ll; s.timer = setTimeout(() => iniciarArrossegar(s, e.clientX, e.clientY), 450); }
 });
 app.addEventListener('pointermove', e => {
+  if (ar) { if (e.pointerId === ar.id) { ar.x = e.clientX; ar.y = e.clientY; recolocar(); } return; }
   if (!ll || e.pointerId !== ll.id) return;
   const dx = e.clientX - ll.x0, dy = e.clientY - ll.y0;
+  if (Math.abs(dx) > 8 || Math.abs(dy) > 8) clearTimeout(ll.timer);
   if (!ll.actiu) {
     if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { ll = null; return; }
-    if (dx < -10 && Math.abs(dx) > Math.abs(dy) * 1.3) { ll.actiu = true; ll.w.classList.add('lliscant'); try { ll.w.setPointerCapture(e.pointerId); } catch (_) {} }
-    else return;
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.3 && (dx < 0 || ll.w.dataset.hui)) {
+      ll.actiu = true; ll.dir = dx < 0 ? -1 : 1; ll.w.classList.add(ll.dir < 0 ? 'lliscant' : 'lliscant-d');
+      try { ll.w.setPointerCapture(e.pointerId); } catch (_) {}
+    } else return;
   }
-  ll.dx = Math.min(0, dx);
+  ll.dx = ll.dir < 0 ? Math.min(0, dx) : Math.max(0, dx);
   ll.el.style.transition = 'none'; ll.el.style.transform = `translateX(${ll.dx}px)`;
-  ll.w.classList.toggle('prou', -ll.dx > llindar(ll.w));
+  ll.w.classList.toggle('prou', Math.abs(ll.dx) > llindar(ll.w));
 });
 function fiLliscament(e) {
+  if (ar) { if (e.pointerId === ar.id) acabarArrossegar(); return; }
   if (!ll || e.pointerId !== ll.id) return;
-  const s = ll; ll = null; if (!s.actiu) return;
+  const s = ll; ll = null; clearTimeout(s.timer); if (!s.actiu) return;
   ultimLliscament = Date.now();
   s.el.style.transition = 'transform .2s ease';
-  if (e.type === 'pointerup' && -s.dx > llindar(s.w)) {
+  const prou = e.type === 'pointerup' && Math.abs(s.dx) > llindar(s.w);
+  if (prou && s.dir < 0) {
     s.el.style.transform = 'translateX(-100%)';
     setTimeout(() => accioLliscament(s.w), 190);
-  } else { s.el.style.transform = ''; setTimeout(() => s.w.classList.remove('lliscant', 'prou'), 200); }
+  } else {
+    s.el.style.transform = ''; setTimeout(() => s.w.classList.remove('lliscant', 'lliscant-d', 'prou'), 200);
+    if (prou) setTimeout(() => afegirAHui(s.w.dataset.id), 210);
+  }
 }
+function afegirAHui(id) {
+  const it = S.items.find(x => x.id === id); if (!it || it.s === 'hui') return;
+  if (S.items.some(x => x.s === 'hui' && x.copiaDe === id)) { toast('Ja està a Hui'); return; }
+  abans(); let msg = 'Copiat a Hui';
+  if (!S.huiActiu) { S.huiActiu = true; if (!grupsDe('hui').length) S.grups.hui = grupsDe('pendent').map(g => ({id:'h' + uid(), nom:g.nom})); msg = 'Carpeta Hui activada i copiat'; }
+  const c = copia(it); c.id = uid(); c.s = 'hui'; c.copiaDe = id; c.g = grupEquivalent(it.s, it.g, 'hui');
+  c.subs = (c.subs || []).map(s => ({...s, id:uid()})); c.creat = Date.now(); c.obert = false; delete c.ordre;
+  S.items.push(c); desar(); render(); toast(msg, {desfer:true});
+}
+
+/* ---------- Mantindre premut i arrossegar per a canviar l'ordre ---------- */
+let ar = null;
+function iniciarArrossegar(s, x, y) {
+  if (ll !== s || s.actiu || !document.body.contains(s.w)) return;
+  ll = null;
+  const nx = s.w.nextElementSibling, subs = nx && nx.classList.contains('subs') ? nx : null;
+  const llista = s.w.parentElement;
+  ar = {w:s.w, subs, id:s.id, x, y, inici:llista, ordreInici:idsDe(llista).join()};
+  s.w.classList.add('arrossegant');
+  try { s.w.setPointerCapture(s.id); } catch (_) {}
+  requestAnimationFrame(autoScroll);
+}
+const idsDe = llista => [...llista.querySelectorAll(':scope > .sw-wrap[data-sw="item"]')].map(x => x.dataset.id);
+function autoScroll() {
+  if (!ar) return;
+  const v = ar.y < 90 ? -10 : ar.y > innerHeight - 90 ? 10 : 0;
+  if (v) { window.scrollBy(0, v); recolocar(); }
+  requestAnimationFrame(autoScroll);
+}
+function recolocar() {
+  const el = document.elementFromPoint(Math.min(Math.max(ar.x, 30), innerWidth - 30), ar.y); if (!el) return;
+  if (ar.w.contains(el) || (ar.subs && ar.subs.contains(el))) return;
+  let t = el.closest('.sw-wrap[data-sw="item"]');
+  if (!t) { const sb = el.closest('.subs'); if (sb) t = sb.previousElementSibling; }
+  const llista = (t || el).closest('.llista'); if (!llista || !app.contains(llista)) return;
+  if (t && t.parentElement === llista) {
+    const r = t.getBoundingClientRect(), despres = ar.y > r.top + r.height / 2;
+    const ref = despres ? (t.nextElementSibling && t.nextElementSibling.classList.contains('subs') ? t.nextElementSibling.nextElementSibling : t.nextElementSibling) : t;
+    if (ref === ar.w || ref === ar.subs) return;
+    llista.insertBefore(ar.w, ref); if (ar.subs) llista.insertBefore(ar.subs, ref);
+  } else if (!t && !idsDe(llista).length) {
+    llista.querySelector('.buit-g')?.remove(); llista.appendChild(ar.w); if (ar.subs) llista.appendChild(ar.subs);
+  }
+}
+function acabarArrossegar() {
+  const {w, inici, ordreInici} = ar; ar = null; ultimLliscament = Date.now();
+  w.classList.remove('arrossegant');
+  const llista = w.parentElement, ids = idsDe(llista);
+  if (llista === inici && ids.join() === ordreInici) return;
+  abans();
+  const it = S.items.find(x => x.id === w.dataset.id), g = llista.dataset.g;
+  const canviGrup = it && g && it.g !== g && SECCIONS[it.s].tipus === 'tasques';
+  if (canviGrup) it.g = g;
+  ids.forEach((id, i) => { const x = S.items.find(y => y.id === id); if (x) x.ordre = i + 1; });
+  desar(); render();
+  if (canviGrup) toast('Mogut a ' + (grupsDe(it.s).find(x => x.id === g)?.nom || ''), {desfer:true});
+}
+document.addEventListener('touchmove', e => { if (ar) e.preventDefault(); }, {passive:false});
+app.addEventListener('contextmenu', e => { if (e.target.closest('.sw-wrap')) e.preventDefault(); });
 app.addEventListener('pointerup', fiLliscament);
 app.addEventListener('pointercancel', fiLliscament);
 function accioLliscament(w) {
