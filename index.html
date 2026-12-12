@@ -56,8 +56,8 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .grup{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--tx2);margin:16px 4px 4px;text-transform:uppercase;letter-spacing:.04em}
 .mes{font-size:17px;font-weight:700;margin:20px 4px 8px}
 .llista{background:var(--sup);border-radius:16px;overflow:hidden}
-.it{display:flex;align-items:flex-start;gap:10px;padding:12px;border-top:.5px solid var(--vora);transition:opacity .25s}
-.llista>.it:first-child{border-top:0}
+.it{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;min-height:48px}
+.llista>.sw-wrap:first-child{border-top:0}
 .it.sortint{opacity:.35}
 .ck{width:23px;height:23px;border-radius:50%;border:1.7px solid var(--vora2);flex:none;margin-top:0;display:flex;align-items:center;justify-content:center;color:#fff}
 .ck.sm{width:19px;height:19px}
@@ -71,9 +71,14 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .xip.ple{background:#E1F5EE;color:#0F6E56}
 .est{color:var(--tx3);width:34px;height:34px;margin:-6px -6px -6px 0;display:flex;align-items:center;justify-content:center;flex:none}
 .est.on{color:var(--estrela)}
-.subs{padding:0 12px 10px 45px;margin-top:-4px}
-.sub{display:flex;gap:9px;align-items:center;padding:5px 0;font-size:15px}
-.sub.fet span{color:var(--tx3)}
+.subs{background:var(--sup);padding-bottom:4px}
+.subs>.sw-wrap{border-top:0}
+.sub{display:flex;gap:9px;align-items:center;padding:6px 14px 6px 30px;font-size:15px;min-height:38px}
+.sub::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tx3);flex:none}
+.sub .st{flex:1;min-width:0;overflow-wrap:anywhere}
+.sub.fet .st{color:var(--tx3)}
+.sub.fet::before{background:var(--ok)}
+.sub .fet-ic{color:var(--ok)}
 .dia{width:46px;flex:none;text-align:center;line-height:1.15}
 .dia b{display:block;font-size:19px;font-weight:700}
 .dia.rang b{font-size:14px;padding-top:3px}
@@ -134,6 +139,34 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .fet-r .tx{color:var(--tx2)}
 .estat-drive{display:flex;align-items:center;gap:10px;padding:12px 0}
 .estat-drive .punt{position:static;border:0;width:10px;height:10px;flex:none}
+.sw-wrap{position:relative;touch-action:pan-y;border-top:.5px solid var(--vora);-webkit-user-select:none;user-select:none}
+.sw-fons{position:absolute;inset:0;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:22px;font-weight:600;font-size:15px;opacity:.6;visibility:hidden}
+.sw-fons.desf{background:var(--tx2)}
+.sw-wrap.lliscant .sw-fons{visibility:visible}
+.sw-wrap.prou .sw-fons{opacity:1}
+.mov{position:relative;background:var(--sup)}
+.dreta{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;min-height:24px}
+.it.imp{background:#FFF4DE;box-shadow:inset 4px 0 0 var(--estrela)}
+.it.imp .tx{color:#4A2E00}
+.it.passat .tx,.it.passat .dia b{color:var(--tx3)}
+.hora{color:var(--tx2);font-weight:400}
+.pista-sw{font-size:13px;color:var(--tx3);text-align:center;margin:10px 0 0}
+.fx .ico{color:var(--estrela)}
+.fx.on .ico{color:#FAC775}
+.xip.buida{background:none;border:1px dashed var(--vora2)}
+.cal-cap{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 10px}
+.cal-cap b{font-size:17px;min-width:150px;text-align:center}
+.graella{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--sup);border-radius:16px;padding:10px 6px}
+.dsem{font-size:11px;color:var(--tx2);text-align:center;padding-bottom:4px}
+.dc{height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;padding-top:6px;gap:4px;font-size:15px;text-align:center}
+.dc.avui .dn{color:var(--cf);font-weight:700}
+.dc.sel{background:var(--cb)}
+.pts{display:flex;gap:2px;height:6px;align-items:center}
+.pt{width:6px;height:6px;border-radius:50%;display:block}
+.pt.p{opacity:.35}
+.fet-r{border-top:.5px solid var(--vora)}
+.llista>.fet-r:first-child{border-top:0}
+.pt.mes{width:auto;height:auto;font-size:10px;font-style:normal;color:var(--tx2);line-height:1}
 </style>
 </head>
 <body>
@@ -161,6 +194,9 @@ const COLORS_P = [['#FBEAF0','#993556'],['#E1F5EE','#0F6E56'],['#FAEEDA','#854F0
 const ICONES = {
   plus:'<path d="M12 5v14M5 12h14"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
+  fwd:'<path d="M9 5l7 7-7 7"/>',
+  grid:'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.2 9.5v11M14.8 9.5v11M3.5 15h17"/>',
+  listview:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>',
   adjust:'<circle cx="15" cy="6" r="2"/><path d="M4 6h9M17 6h3"/><circle cx="8" cy="12" r="2"/><path d="M4 12h2M10 12h10"/><circle cx="16" cy="18" r="2"/><path d="M4 18h10M18 18h2"/>',
   star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
@@ -218,9 +254,8 @@ function compte(it) {
   if (it.data <= h && h <= fi) return {t: it.data === fi ? 'Hui' : 'Ara', cls:'ara'};
   const n = dies(h, it.data);
   if (n === 1) return {t:'Demà', cls:'prop'};
-  if (n <= 30) return {t:`${n} dies`, cls: n <= 3 ? 'prop' : ''};
-  if (n <= 60) return {t:`${Math.round(n/7)} setm.`, cls:''};
-  return {t:`${Math.round(n/30.4)} mesos`, cls:''};
+  if (n > 1 && n < 7) return {t:`${n} dies`, cls: n <= 3 ? 'prop' : ''};
+  return null;
 }
 function compteLlarg(it) {
   const h = avui(), fi = it.fi || it.data;
@@ -275,6 +310,8 @@ function grupEquivalent(sVella, gVell, sNova) {
   const gs = grupsDe(sNova); const nom = grupsDe(sVella).find(g => g.id === gVell)?.nom;
   return (gs.find(g => g.nom === nom) || gs[0])?.id || null;
 }
+const persones = () => [...new Set([...S.items, ...S.fetes].flatMap(i => i.resp || []))].sort((a,b) => a.localeCompare(b));
+let calMode = localStorage.getItem('coses.calmode') || 'llista';
 function colorPersona(p) { let h = 0; for (const c of p) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS_P[h % COLORS_P.length]; }
 const xipPersona = p => { const [b,t] = colorPersona(p); return `<span class="xip" style="background:${b};color:${t}">${I('user','mini')}${esc(p)}</span>`; };
 
@@ -321,59 +358,93 @@ function rTargeta(k, ample) {
 function rSeccio() {
   const id = vista.sec, sc = SECCIONS[id];
   let its = itemsDe(id);
-  const persones = [...new Set(its.flatMap(i => i.resp || []))].sort();
-  if (vista.filtre && !persones.includes(vista.filtre)) vista.filtre = '';
+  const tasques = sc.tipus === 'tasques', cal = sc.tipus === 'calendari';
+  const pers = [...new Set(its.flatMap(i => i.resp || []))].sort((a,b) => a.localeCompare(b));
+  if (vista.filtre && !pers.includes(vista.filtre)) vista.filtre = '';
   if (vista.filtre) its = its.filter(i => (i.resp || []).includes(vista.filtre));
+  if (tasques && vista.imp) its = its.filter(i => i.imp);
   const nf = S.fetes.filter(f => f.s === id).length;
   let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>${I(sc.icona)}${sc.nom}</h1>
+    ${cal ? `<button class="bi" data-a="cal-mode" aria-label="${calMode === 'mes' ? 'Veure com a llista' : 'Veure com a calendari'}">${I(calMode === 'mes' ? 'listview' : 'grid')}</button>` : ''}
     <button class="bi" data-a="fetes" aria-label="Completades">${I('history')}${nf ? `<span class="bombolla">${nf}</span>` : ''}</button>
     <button class="bi" data-a="menu" aria-label="Més opcions">${I('dots')}</button></div>`;
-  if (persones.length) h += `<div class="filtres"><button class="fx${!vista.filtre ? ' on' : ''}" data-a="filtre" data-p="">Tot</button>${persones.map(p => `<button class="fx${vista.filtre === p ? ' on' : ''}" data-a="filtre" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;
-  if (sc.tipus === 'tasques') h += rTasques(id, its);
+  if (tasques || pers.length) h += `<div class="filtres">${tasques ? `<button class="fx${vista.imp ? ' on' : ''}" data-a="nomes-imp">${I('star','mini ple')} Destacades</button>` : ''}${pers.map(p => `<button class="fx${vista.filtre === p ? ' on' : ''}" data-a="filtre" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;
+  if (cal && calMode === 'mes') h += rMesGrid(its);
+  else if (tasques) h += rTasques(id, its);
   else if (!its.length) h += `<div class="buit">No hi ha res pendent ací. Toca + per afegir-hi alguna cosa.</div>`;
-  else if (sc.tipus === 'calendari') h += rCalendari(its);
+  else if (cal) h += rCalendari(its);
   else h += `<div class="llista">${ordenar(its).map(rItem).join('')}</div>`;
+  if (its.length) h += `<p class="pista-sw">Llisca una cosa cap a l'esquerra per a marcar-la com a feta.</p>`;
   h += `<button class="enllac" data-a="fetes">${I('history')} Completades dels últims ${DIES_HISTORIAL} dies (${nf})</button>`;
   h += `<button class="fab" data-a="nou" aria-label="Afegeix">${I('plus')}</button>`;
   return h;
 }
 function rTasques(id, its) {
-  const gs = grupsDe(id); let h = '';
+  const gs = grupsDe(id), filtrat = vista.imp || vista.filtre; let h = '';
   for (const g of gs) {
     const gi = ordenar(its.filter(i => i.g === g.id));
+    if (filtrat && !gi.length) continue;
     h += `<div class="grup"><span>${esc(g.nom)}</span><button class="bi petit" data-a="nou" data-g="${g.id}" aria-label="Afegeix a ${esc(g.nom)}">${I('plus')}</button></div>
       <div class="llista">${gi.map(rItem).join('') || '<div class="buit-g">Res pendent</div>'}</div>`;
   }
   const sense = its.filter(i => !gs.some(g => g.id === i.g));
   if (sense.length) h += `<div class="grup"><span>Sense grup</span></div><div class="llista">${ordenar(sense).map(rItem).join('')}</div>`;
+  if (filtrat && !its.length) h += `<div class="buit">${vista.imp ? 'No hi ha cap cosa destacada.' : 'No hi ha res amb este filtre.'}</div>`;
   return h;
 }
-function rMeta(it) {
-  let m = '';
-  if (it.s === 'calendari' && it.hora) m += `<span class="xip">${I('clock','mini')}${esc(it.hora)}</span>`;
-  const subs = it.subs || [];
-  if (subs.length) { const f = subs.filter(s => s.fet).length; m += `<button class="xip${f === subs.length ? ' ple' : ''}" data-a="plega" data-id="${it.id}">${I('list','mini')}${f}/${subs.length}${I(it.obert ? 'up' : 'down','mini')}</button>`; }
-  if (it.comp) m += `<button class="xip${it.comp.n >= it.comp.de ? ' ple' : ''}" data-a="mes" data-id="${it.id}" aria-label="Suma un">${it.comp.n}/${it.comp.de}${it.comp.n < it.comp.de ? I('plus','mini') : I('check','mini')}</button>`;
-  for (const p of it.resp || []) m += xipPersona(p);
-  return m ? `<div class="meta">${m}</div>` : '';
+function botoSubs(it) {
+  const subs = it.subs || []; if (!subs.length) return '';
+  const f = subs.filter(s => s.fet).length;
+  return `<button class="xip${f === subs.length ? ' ple' : ''}" data-a="plega" data-id="${it.id}" aria-label="Subtasques">${I('list','mini')}${f}/${subs.length}${I(it.obert ? 'up' : 'down','mini')}</button>`;
+}
+function botoComp(c, attrs) {
+  if (!c) return ''; const ple = c.n >= c.de;
+  return `<button class="xip${ple ? ' ple' : ''}" ${attrs} aria-label="Suma un">${c.n}/${c.de}${ple ? I('check','mini') : I('plus','mini')}</button>`;
+}
+function rSota(it) {
+  let m = it.nota ? `<div class="nota">${esc(it.nota)}</div>` : '';
+  if ((it.resp || []).length) m += `<div class="meta">${it.resp.map(xipPersona).join('')}</div>`;
+  return m;
 }
 function rSubs(it) {
   if (!it.obert || !(it.subs || []).length) return '';
   const subs = [...it.subs].sort((a,b) => (a.fet?1:0) - (b.fet?1:0));
-  return `<div class="subs">${subs.map(s => `<div class="sub${s.fet ? ' fet' : ''}"><button class="ck sm${s.fet ? ' fet' : ''}" data-a="sub" data-id="${it.id}" data-sub="${s.id}" aria-label="Subtasca feta">${s.fet ? I('check','mini') : ''}</button><span>${esc(s.t)}</span></div>`).join('')}</div>`;
+  return `<div class="subs">${subs.map(s => `<div class="sw-wrap" data-sw="sub" data-id="${it.id}" data-sub="${s.id}"><div class="sw-fons${s.fet ? ' desf' : ''}">${s.fet ? I('undo') + ' Pendent' : I('check') + ' Fet'}</div><div class="sub mov${s.fet ? ' fet' : ''}"><span class="st">${esc(s.t)}</span>${botoComp(s.comp, `data-a="sub-mes" data-id="${it.id}" data-sub="${s.id}"`)}${s.fet ? I('check','mini fet-ic') : ''}</div></div>`).join('')}</div>`;
 }
 function rItem(it) {
   if (it.s === 'calendari') return rEsdev(it);
   const tasques = SECCIONS[it.s].tipus === 'tasques';
-  return `<div class="it${it.imp ? ' imp' : ''}"><button class="ck" data-a="fet" data-id="${it.id}" aria-label="Marca com a fet"></button>
-    <div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}</div>${it.nota ? `<div class="nota">${esc(it.nota)}</div>` : ''}${rMeta(it)}</div>
-    ${tasques ? `<button class="est${it.imp ? ' on' : ''}" data-a="imp" data-id="${it.id}" aria-label="Important">${I('star', it.imp ? 'ple' : '')}</button>` : ''}</div>${rSubs(it)}`;
+  return `<div class="sw-wrap" data-sw="item" data-id="${it.id}"><div class="sw-fons">${I('check')} Fet</div><div class="it mov${it.imp ? ' imp' : ''}">
+    <div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}</div>${rSota(it)}</div>
+    <div class="dreta">${botoSubs(it)}${botoComp(it.comp, `data-a="mes" data-id="${it.id}"`)}${tasques ? `<button class="est${it.imp ? ' on' : ''}" data-a="imp" data-id="${it.id}" aria-label="Destacada">${I('star', it.imp ? 'ple' : '')}</button>` : ''}</div></div></div>${rSubs(it)}`;
 }
-function rEsdev(it) {
-  const d = parseD(it.data), f = it.fi && it.fi !== it.data ? parseD(it.fi) : null, c = compte(it);
+function rEsdev(it, passat) {
+  const d = parseD(it.data), f = it.fi && it.fi !== it.data ? parseD(it.fi) : null, c = passat ? null : compte(it);
   const dia = f ? `<div class="dia rang"><b>${d.getDate()}–${f.getDate()}</b><small>${f.getMonth() === d.getMonth() ? DS[d.getDay()] + '–' + DS[f.getDay()] : MESOS_C[d.getMonth()] + '–' + MESOS_C[f.getMonth()]}</small></div>`
                 : `<div class="dia"><b>${d.getDate()}</b><small>${DS[d.getDay()]}</small></div>`;
-  return `<div class="it">${dia}<div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}</div>${it.nota ? `<div class="nota">${esc(it.nota)}</div>` : ''}${rMeta(it)}</div><span class="compte ${c.cls}">${c.t}</span></div>${rSubs(it)}`;
+  return `<div class="sw-wrap"${passat ? '' : ` data-sw="item" data-id="${it.id}"`}><div class="sw-fons">${I('check')} Fet</div><div class="it mov${passat ? ' passat' : ''}">${dia}
+    <div class="cos"${passat ? '' : ` data-a="obrir" data-id="${it.id}"`}><div class="tx">${esc(it.t)}${it.hora ? `<span class="hora"> · ${esc(it.hora)}</span>` : ''}</div>${rSota(it)}</div>
+    <div class="dreta">${passat ? '<span class="compte">Passat</span>' : botoSubs(it) + botoComp(it.comp, `data-a="mes" data-id="${it.id}"`) + (c ? `<span class="compte ${c.cls}">${c.t}</span>` : '')}</div></div></div>${passat ? '' : rSubs(it)}`;
+}
+function rMesGrid(its) {
+  const h0 = avui(), ym = vista.mesVist || h0.slice(0, 7), [y, m] = ym.split('-').map(Number);
+  const sel = vista.diaSel && vista.diaSel.startsWith(ym) ? vista.diaSel : (h0.startsWith(ym) ? h0 : ym + '-01');
+  let passats = S.fetes.filter(f => f.s === 'calendari' && f.motiu === 'passat' && f.data);
+  if (vista.filtre) passats = passats.filter(f => (f.resp || []).includes(vista.filtre));
+  const tots = [...its.map(e => ({e, p:false})), ...passats.map(e => ({e, p:true}))];
+  const del = ds => tots.filter(({e}) => e.data <= ds && ds <= (e.fi || e.data));
+  const offset = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate();
+  let cel = '<div></div>'.repeat(offset);
+  for (let d = 1; d <= n; d++) {
+    const ds = `${ym}-${pad(d)}`, ev = del(ds);
+    const punts = ev.slice(0, 3).map(({e,p}) => `<i class="pt${p ? ' p' : ''}" style="background:${(e.resp || []).length ? colorPersona(e.resp[0])[1] : '#7F77DD'}"></i>`).join('') + (ev.length > 3 ? '<i class="pt mes">+</i>' : '');
+    cel += `<button class="dc${ds === h0 ? ' avui' : ''}${ds === sel ? ' sel' : ''}" data-a="dia" data-d="${ds}"><span class="dn">${d}</span><span class="pts">${punts}</span></button>`;
+  }
+  const evSel = del(sel).sort((a,b) => (a.e.hora || '').localeCompare(b.e.hora || '')), ds = parseD(sel);
+  return `<div class="cal-cap"><button class="bi petit" data-a="mes-ant" aria-label="Mes anterior">${I('back')}</button><b>${nomMes(ym)}</b><button class="bi petit" data-a="mes-seg" aria-label="Mes següent">${I('fwd')}</button>${ym !== h0.slice(0, 7) ? '<button class="fx" data-a="mes-hui">Hui</button>' : ''}</div>
+    <div class="graella">${['dl','dt','dc','dj','dv','ds','dg'].map(x => `<div class="dsem">${x}</div>`).join('')}${cel}</div>
+    <div class="mes">${DL[ds.getDay()]}, ${ds.getDate()} ${deMes(ds.getMonth())}</div>
+    ${evSel.length ? `<div class="llista">${evSel.map(({e,p}) => rEsdev(e, p)).join('')}</div>` : '<div class="buit-g" style="text-align:center">No hi ha res este dia.</div>'}`;
 }
 function rCalendari(its) {
   let h = '', mes = '';
@@ -443,9 +514,6 @@ function rAjustos() {
       <button class="fila" data-a="drive-sync">${I('cloud')} Sincronitza ara</button>
       <button class="fila perill-t" data-a="drive-off">${I('x')} Desconnecta</button></div>`;
   }
-  h += `<div class="etq">Persones</div><div class="camp"><div class="persones">${S.persones.length ? S.persones.map(p => { const [b,t] = colorPersona(p); return `<button class="pp" style="background:${b};color:${t}" data-a="persona-x" data-p="${esc(p)}">${esc(p)} ${I('x','mini')}</button>`; }).join('') : '<span class="desc" style="margin:0">Encara no n\'hi ha cap.</span>'}</div>
-    <div class="fila"><input class="ampli" id="in-pers" placeholder="Afegeix una persona" enterkeyhint="done"><button class="bi petit" data-a="persona-nova" aria-label="Afegeix">${I('plus')}</button></div></div>
-    <p class="desc">Són els noms que pots posar com a responsables de cada cosa.</p>`;
   h += `<div class="etq">Còpia manual</div><div class="camp">
     <button class="fila" data-a="exporta">${I('download')} Descarrega una còpia</button>
     <button class="fila" data-a="importa">${I('upload')} Restaura una còpia</button></div>
@@ -471,7 +539,7 @@ function obrirEditor(item, def = {}) {
   else {
     const s = def.s || 'pendent';
     ed = {id:null, s, g: SECCIONS[s].tipus === 'tasques' ? (def.g || grupsDe(s)[0]?.id || null) : null, t:'', nota:'', imp:false,
-          data: s === 'calendari' ? avui() : '', fi:'', hora:'', resp:[], subs:[], comp:null};
+          data: s === 'calendari' ? (def.data || avui()) : '', fi:'', hora:'', resp:[], subs:[], comp:null};
     ed._nou = true;
   }
   ed.subs = ed.subs || []; ed.resp = ed.resp || [];
@@ -490,11 +558,11 @@ function rEditor() {
   if (sc.tipus === 'tasques') h += `<div class="camp"><label class="fila"><span class="lb" style="display:flex;align-items:center;gap:8px;color:var(--estrela)">${I('star','ple')}<span style="color:var(--tx)">Important</span></span><input type="checkbox" class="sw" data-f="imp" ${ed.imp ? 'checked' : ''}></label></div>`;
   h += `<div class="camp"><textarea data-f="nota" rows="1" placeholder="Nota (opcional)">${esc(ed.nota)}</textarea></div>`;
   // Responsables
-  const totes = [...new Set([...S.persones, ...ed.resp])];
-  h += `<div class="etq">Responsable</div><div class="camp"><div class="persones">${totes.map(p => { const [b,t] = colorPersona(p); const on = ed.resp.includes(p); return `<button class="pp${on ? '' : ' off'}" style="background:${b};color:${t}" data-a="ed-resp" data-p="${esc(p)}">${on ? I('check','mini') : ''}${esc(p)}</button>`; }).join('') || '<span class="desc" style="margin:0">Encara no hi ha cap persona.</span>'}</div>
-    <div class="fila"><input class="ampli" id="ed-npers" placeholder="Nova persona" enterkeyhint="done"><button class="bi petit" data-a="ed-pers-afegir" aria-label="Afegeix persona">${I('plus')}</button></div></div>`;
+  const totes = [...new Set([...persones(), ...ed.resp])];
+  h += `<div class="etq">Responsable</div><div class="camp">${totes.length ? `<div class="persones">${totes.map(p => { const [b,t] = colorPersona(p); const on = ed.resp.includes(p); return `<button class="pp${on ? '' : ' off'}" style="background:${b};color:${t}" data-a="ed-resp" data-p="${esc(p)}">${on ? I('check','mini') : ''}${esc(p)}</button>`; }).join('')}</div>` : ''}
+    <div class="fila"><input class="ampli" id="ed-npers" placeholder="Escriu un nom" enterkeyhint="done" autocomplete="off"><button class="bi petit" data-a="ed-pers-afegir" aria-label="Afegeix">${I('plus')}</button></div></div>`;
   // Subtasques
-  h += `<div class="etq">Subtasques</div><div class="camp">${ed.subs.map(s => `<div class="fila"><button class="ck sm${s.fet ? ' fet' : ''}" style="--cf:var(--ok)" data-a="ed-sub-fet" data-sub="${s.id}" aria-label="Feta">${s.fet ? I('check','mini') : ''}</button><input class="ampli" data-subt="${s.id}" value="${esc(s.t)}"><button class="bi petit" data-a="ed-sub-x" data-sub="${s.id}" aria-label="Treu">${I('x')}</button></div>`).join('')}
+  h += `<div class="etq">Subtasques</div><div class="camp">${ed.subs.map(s => `<div class="fila"><button class="ck sm${s.fet ? ' fet' : ''}" style="--cf:var(--ok)" data-a="ed-sub-fet" data-sub="${s.id}" aria-label="Feta">${s.fet ? I('check','mini') : ''}</button><input class="ampli" data-subt="${s.id}" value="${esc(s.t)}"><button class="xip${s.comp ? '' : ' buida'}" data-a="ed-sub-comp" data-sub="${s.id}" aria-label="Comptador">${s.comp ? `${s.comp.n}/${s.comp.de}` : I('plus','mini') + 'nº'}</button><button class="bi petit" data-a="ed-sub-x" data-sub="${s.id}" aria-label="Treu">${I('x')}</button></div>${ed._subObert === s.id && s.comp ? `<div class="fila" style="padding-left:28px"><span class="lb" style="color:var(--tx2)">Fets</span><button class="bi petit" data-a="ed-scomp" data-d="-1" data-sub="${s.id}" aria-label="Resta">−</button><b style="min-width:22px;text-align:center">${s.comp.n}</b><span style="color:var(--tx2)">de</span><input type="number" inputmode="numeric" min="1" class="num" data-subde="${s.id}" value="${s.comp.de}"><button class="bi petit" data-a="ed-scomp" data-d="1" data-sub="${s.id}" aria-label="Suma">+</button><button class="bi petit" data-a="ed-scomp-off" data-sub="${s.id}" aria-label="Treu el comptador">${I('trash')}</button></div>` : ''}`).join('')}
     <div class="fila"><input class="ampli" id="ed-nsub" placeholder="Afegeix una subtasca" enterkeyhint="done"><button class="bi petit" data-a="ed-sub-afegir" aria-label="Afegeix subtasca">${I('plus')}</button></div></div>`;
   // Comptador
   h += `<div class="etq">Comptador</div><div class="camp">`;
@@ -510,17 +578,18 @@ function rEditor() {
 }
 function errorEditor(msg) { const e = $('#ed-err'); if (e) { e.textContent = msg; e.classList.add('vis'); capa.querySelector('.full').scrollTop = 0; } }
 function desaEditor() {
+  const np = ($('#ed-npers')?.value || '').trim(); if (np && !ed.resp.includes(np)) ed.resp.push(np);
+  const ns = ($('#ed-nsub')?.value || '').trim(); if (ns) ed.subs.push({id:uid(), t:ns, fet:false});
   const t = (ed.t || '').trim();
   if (!t) return errorEditor(ed.s === 'calendari' ? 'Escriu què hi ha eixe dia.' : 'Escriu què has de fer.');
   if (ed.s === 'calendari' && !ed.data) return errorEditor('Posa una data.');
   abans();
-  const it = copia(ed); delete it._nou;
+  const it = copia(ed); delete it._nou; delete it._subObert;
   it.t = t; it.nota = (it.nota || '').trim();
   it.subs = it.subs.map(s => ({...s, t:(s.t || '').trim()})).filter(s => s.t);
   if (it.s === 'calendari') { if (it.fi && it.fi < it.data) [it.data, it.fi] = [it.fi, it.data]; if (it.fi === it.data) it.fi = ''; }
   else { it.data = ''; it.fi = ''; it.hora = ''; }
   if (SECCIONS[it.s].tipus !== 'tasques') { it.g = null; it.imp = false; }
-  for (const p of it.resp) if (!S.persones.includes(p)) S.persones.push(p);
   let msg = 'Desat';
   if (ed._nou) { it.id = uid(); it.creat = Date.now(); S.items.push(it); msg = 'Afegit a ' + SECCIONS[it.s].nom; }
   else {
@@ -585,6 +654,7 @@ function toast(msg, o = {}) {
 }
 
 document.addEventListener('click', e => {
+  if (Date.now() - ultimLliscament < 400) { e.preventDefault(); e.stopPropagation(); return; }
   if (e.target === capa) { tancarFull(); return; }
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a, id = b.dataset.id;
@@ -598,8 +668,26 @@ document.addEventListener('click', e => {
     case 'veure-fetes': anar('fetes', {sec:b.dataset.s}); break;
     case 'menu': obrirMenu(); break;
     case 'tanca': tancarFull(); break;
-    case 'filtre': vista.filtre = b.dataset.p; history.replaceState(copia(vista), ''); render(); break;
-    case 'nou': obrirEditor(null, {s:vista.sec, g:b.dataset.g}); break;
+    case 'filtre': vista.filtre = vista.filtre === b.dataset.p ? '' : b.dataset.p; history.replaceState(copia(vista), ''); render(); break;
+    case 'nomes-imp': vista.imp = !vista.imp; history.replaceState(copia(vista), ''); render(); break;
+    case 'cal-mode': calMode = calMode === 'mes' ? 'llista' : 'mes'; localStorage.setItem('coses.calmode', calMode); render(); break;
+    case 'mes-ant': case 'mes-seg': {
+      let [y, m] = (vista.mesVist || avui().slice(0, 7)).split('-').map(Number);
+      m += a === 'mes-seg' ? 1 : -1; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+      vista.mesVist = `${y}-${pad(m)}`; vista.diaSel = ''; history.replaceState(copia(vista), ''); render(); break; }
+    case 'mes-hui': vista.mesVist = ''; vista.diaSel = ''; history.replaceState(copia(vista), ''); render(); break;
+    case 'dia': vista.diaSel = b.dataset.d; history.replaceState(copia(vista), ''); render(); break;
+    case 'nou': obrirEditor(null, {s:vista.sec, g:b.dataset.g, data: vista.sec === 'calendari' && calMode === 'mes' ? (vista.diaSel || (vista.mesVist && !avui().startsWith(vista.mesVist) ? vista.mesVist + '-01' : '')) : ''}); break;
+    case 'sub-mes': if (it) {
+      const s = (it.subs || []).find(x => x.id === b.dataset.sub); if (!s?.comp) break;
+      if (s.comp.n >= s.comp.de) break;
+      abans(); s.comp.n++; if (s.comp.n >= s.comp.de) s.fet = true; desar(); render();
+      toast(s.fet ? `${s.t}: fet` : `${s.t}: ${s.comp.n} de ${s.comp.de}`, {desfer:true});
+      if (s.fet && it.subs.every(x => x.fet)) setTimeout(() => toast('Totes les subtasques fetes', {accio:{text:'Completa-ho', fn:() => completar(it.id)}}), 1200);
+      break; }
+    case 'ed-sub-comp': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (!s) break; if (!s.comp) { s.comp = {n:0, de:5}; ed._subObert = s.id; } else ed._subObert = ed._subObert === s.id ? null : s.id; rEditor(); break; }
+    case 'ed-scomp': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (s?.comp) { s.comp.n = Math.max(0, s.comp.n + Number(b.dataset.d)); s.fet = s.comp.n >= s.comp.de; } rEditor(); break; }
+    case 'ed-scomp-off': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (s) { delete s.comp; ed._subObert = null; } rEditor(); break; }
     case 'obrir': if (it) obrirEditor(it); break;
     case 'fet': b.classList.add('fet'); b.innerHTML = I('check','mini'); b.closest('.it')?.classList.add('sortint'); setTimeout(() => completar(id), 260); break;
     case 'imp': if (it) { abans(); it.imp = !it.imp; desar(); render(); } break;
@@ -646,12 +734,51 @@ document.addEventListener('click', e => {
     case 'drive-connecta': connectar($('#in-url').value, $('#in-clau').value); break;
     case 'drive-sync': baixar(true); break;
     case 'drive-off': if (confirm('Vols desconnectar Google Drive? Les dades del mòbil no s\'esborren, però deixaran de guardar-se a Drive.')) { drive = {url:'', clau:'', ultima:0}; desarDrive(); syncEstat = 'off'; render(); } break;
-    case 'persona-nova': { const v = $('#in-pers').value.trim(); if (v && !S.persones.includes(v)) { abans(); S.persones.push(v); desar(); } render(); break; }
-    case 'persona-x': { const p = b.dataset.p; if (confirm(`Traure «${p}» de la llista? Les coses on ja apareix la mantindran.`)) { abans(); S.persones = S.persones.filter(x => x !== p); desar(); render(); } break; }
     case 'exporta': exportar(); break;
     case 'importa': $('#fitxer').click(); break;
   }
 });
+/* ---------- Lliscar cap a l'esquerra per a completar ---------- */
+let ll = null, ultimLliscament = 0;
+const llindar = w => Math.min(110, w.offsetWidth * 0.3);
+app.addEventListener('pointerdown', e => {
+  const w = e.target.closest('.sw-wrap[data-sw]');
+  if (!w || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  ll = {w, el:w.querySelector(':scope > .mov'), x0:e.clientX, y0:e.clientY, dx:0, actiu:false, id:e.pointerId};
+});
+app.addEventListener('pointermove', e => {
+  if (!ll || e.pointerId !== ll.id) return;
+  const dx = e.clientX - ll.x0, dy = e.clientY - ll.y0;
+  if (!ll.actiu) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { ll = null; return; }
+    if (dx < -10 && Math.abs(dx) > Math.abs(dy) * 1.3) { ll.actiu = true; ll.w.classList.add('lliscant'); try { ll.w.setPointerCapture(e.pointerId); } catch (_) {} }
+    else return;
+  }
+  ll.dx = Math.min(0, dx);
+  ll.el.style.transition = 'none'; ll.el.style.transform = `translateX(${ll.dx}px)`;
+  ll.w.classList.toggle('prou', -ll.dx > llindar(ll.w));
+});
+function fiLliscament(e) {
+  if (!ll || e.pointerId !== ll.id) return;
+  const s = ll; ll = null; if (!s.actiu) return;
+  ultimLliscament = Date.now();
+  s.el.style.transition = 'transform .2s ease';
+  if (e.type === 'pointerup' && -s.dx > llindar(s.w)) {
+    s.el.style.transform = 'translateX(-100%)';
+    setTimeout(() => accioLliscament(s.w), 190);
+  } else { s.el.style.transform = ''; setTimeout(() => s.w.classList.remove('lliscant', 'prou'), 200); }
+}
+app.addEventListener('pointerup', fiLliscament);
+app.addEventListener('pointercancel', fiLliscament);
+function accioLliscament(w) {
+  const id = w.dataset.id;
+  if (w.dataset.sw === 'item') return completar(id);
+  const it = S.items.find(x => x.id === id); const s = it?.subs?.find(x => x.id === w.dataset.sub); if (!s) return;
+  abans(); s.fet = !s.fet; if (!s.fet && s.comp && s.comp.n >= s.comp.de) s.comp.n = s.comp.de - 1;
+  desar(); render(); toast(s.fet ? `${s.t}: fet` : `${s.t}: pendent`, {desfer:true});
+  if (s.fet && it.subs.every(x => x.fet)) setTimeout(() => toast('Totes les subtasques fetes', {accio:{text:'Completa-ho', fn:() => completar(it.id)}}), 1200);
+}
+
 function afegirSubEditor() { const inp = $('#ed-nsub'); const v = inp.value.trim(); if (!v) return; ed.subs.push({id:uid(), t:v, fet:false}); rEditor(); $('#ed-nsub').focus(); }
 function afegirPersonaEditor() { const inp = $('#ed-npers'); const v = inp.value.trim(); if (!v) return; if (!ed.resp.includes(v)) ed.resp.push(v); rEditor(); }
 
@@ -661,6 +788,7 @@ capa.addEventListener('input', e => {
   if (f && f !== 's') ed[f] = t.type === 'checkbox' ? t.checked : t.value;
   if (t.dataset.subt) { const s = ed.subs.find(x => x.id === t.dataset.subt); if (s) s.t = t.value; }
   if ('compde' in t.dataset && ed.comp) ed.comp.de = Math.max(1, parseInt(t.value) || 1);
+  if (t.dataset.subde) { const s = ed.subs.find(x => x.id === t.dataset.subde); if (s?.comp) s.comp.de = Math.max(1, parseInt(t.value) || 1); }
   if (t.tagName === 'TEXTAREA') autosize(t);
   if (f === 't') $('#ed-err')?.classList.remove('vis');
 });
@@ -683,7 +811,6 @@ app.addEventListener('change', e => {
   if (e.target.id === 'sw-hui') activarHui(e.target.checked);
   if (e.target.id === 'fitxer') importar(e.target.files[0]);
 });
-app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'in-pers') { e.preventDefault(); app.querySelector('[data-a="persona-nova"]').click(); } });
 
 function exportar() {
   const nom = `les-meues-coses-${avui()}.json`;
