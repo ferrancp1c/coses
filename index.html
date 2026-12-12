@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Coses">
+<meta name="theme-color" content="#F6F5F2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<title>Les meues coses</title>
+<style>
+:root{--fons:#F6F5F2;--sup:#fff;--tx:#1d1d1b;--tx2:#6b6a66;--tx3:#a3a19b;--vora:rgba(0,0,0,.08);--vora2:rgba(0,0,0,.18);--fosc:#1d1d1b;--perill:#B3261E;--ok:#1D9E75;--estrela:#D98A0B;--gris:#EFEEEA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fons);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
+#app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 110px)}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico.mini{width:14px;height:14px;stroke-width:2.2}
+.ico.ple{fill:currentColor}
+.c-orange{--cb:#FCEEE2;--ct:#8A3F0E;--cf:#E07A2E}
+.c-aqua{--cb:#E1F5EE;--ct:#0F6E56;--cf:#1D9E75}
+.c-violet{--cb:#EEEDFE;--ct:#3C3489;--cf:#7F77DD}
+.c-magenta{--cb:#FBEAF0;--ct:#72243E;--cf:#D4537E}
+.c-blue{--cb:#E6F1FB;--ct:#0C447C;--cf:#378ADD}
+.cap{display:flex;align-items:center;gap:4px;min-height:48px;margin-bottom:8px}
+.cap h1{flex:1;font-size:24px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
+.cap h1 .ico{color:var(--cf)}
+.data-avui{font-size:13px;color:var(--tx2)}
+.bi{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.bi:active{background:var(--vora)}
+.bi.petit{width:34px;height:34px}
+.bombolla{position:absolute;top:3px;right:0;min-width:17px;height:17px;border-radius:9px;background:var(--tx2);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.punt{position:absolute;right:8px;bottom:9px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--fons)}
+.punt.ok{background:#1D9E75}.punt.pendent,.punt.sync{background:#EF9F27}.punt.error{background:#E24B4A}.punt.off{background:#B4B2A9}
+.prox{display:block;width:100%;background:var(--cb);color:var(--ct);border-radius:18px;padding:14px 16px;margin:6px 0 8px}
+.prox .petit{display:block;font-size:13px}
+.prox .gran{display:block;font-size:19px;font-weight:600;margin:2px 0}
+.despres{display:flex;flex-direction:column;gap:2px;margin:0 4px 16px}
+.dp{display:flex;gap:10px;font-size:14px;color:var(--tx2);padding:4px 0}
+.dp .dpd{min-width:52px;font-weight:600;color:var(--tx)}
+.targetes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tg{background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;min-height:122px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.tg.ample{grid-column:1/-1;min-height:96px}
+.tg .nom{font-weight:600;font-size:16px;margin-top:6px}
+.tg .n{font-size:30px;font-weight:700;line-height:1;margin-top:auto}
+.tg .sub{font-size:13px}
+.tg:active,.prox:active{filter:brightness(.97)}
+.enllac{display:flex;align-items:center;gap:6px;color:var(--tx2);font-size:14px;margin:22px auto 0;padding:8px 12px}
+.filtres{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
+.fx{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--sup);border:.5px solid var(--vora2);white-space:nowrap}
+.fx.on{background:var(--fosc);color:#fff;border-color:var(--fosc)}
+.grup{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--tx2);margin:16px 4px 4px;text-transform:uppercase;letter-spacing:.04em}
+.mes{font-size:17px;font-weight:700;margin:20px 4px 8px}
+.llista{background:var(--sup);border-radius:16px;overflow:hidden}
+.it{display:flex;align-items:flex-start;gap:10px;padding:12px;border-top:.5px solid var(--vora);transition:opacity .25s}
+.llista>.it:first-child{border-top:0}
+.it.sortint{opacity:.35}
+.ck{width:23px;height:23px;border-radius:50%;border:1.7px solid var(--vora2);flex:none;margin-top:0;display:flex;align-items:center;justify-content:center;color:#fff}
+.ck.sm{width:19px;height:19px}
+.ck.fet{background:var(--cf,var(--ok));border-color:var(--cf,var(--ok))}
+.cos{flex:1;min-width:0;cursor:pointer}
+.tx{overflow-wrap:anywhere}
+.imp .tx{font-weight:650}
+.nota{font-size:13px;color:var(--tx2);margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.xip{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--gris);color:var(--tx2);display:inline-flex;align-items:center;gap:3px;line-height:1.5;white-space:nowrap}
+.xip.ple{background:#E1F5EE;color:#0F6E56}
+.est{color:var(--tx3);width:34px;height:34px;margin:-6px -6px -6px 0;display:flex;align-items:center;justify-content:center;flex:none}
+.est.on{color:var(--estrela)}
+.subs{padding:0 12px 10px 45px;margin-top:-4px}
+.sub{display:flex;gap:9px;align-items:center;padding:5px 0;font-size:15px}
+.sub.fet span{color:var(--tx3)}
+.dia{width:46px;flex:none;text-align:center;line-height:1.15}
+.dia b{display:block;font-size:19px;font-weight:700}
+.dia.rang b{font-size:14px;padding-top:3px}
+.dia small{font-size:11.5px;color:var(--tx2)}
+.compte{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--gris);color:var(--tx2);white-space:nowrap;flex:none;margin-top:2px}
+.compte.prop{background:#FAEEDA;color:#854F0B}
+.compte.ara{background:#E1F5EE;color:#0F6E56}
+.buit{color:var(--tx2);text-align:center;padding:36px 16px;font-size:15px}
+.buit-g{color:var(--tx3);padding:12px;font-size:14px}
+.fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(env(safe-area-inset-bottom) + 22px);width:58px;height:58px;border-radius:50%;background:var(--cf,var(--fosc));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:5}
+.fab .ico{width:28px;height:28px;stroke-width:2.2}
+.cercador{flex:1;display:flex;align-items:center;gap:8px;background:var(--sup);border-radius:12px;padding:0 12px;height:42px;color:var(--tx2)}
+.cercador input{flex:1;border:0;outline:0;background:none;min-width:0}
+.pista{color:var(--tx2);text-align:center;padding:24px 12px;font-size:15px}
+.seccio-r{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ct);margin:16px 4px 6px}
+.seccio-r .ico{width:16px;height:16px}
+.etq{font-size:13px;font-weight:600;color:var(--tx2);margin:20px 6px 6px;text-transform:uppercase;letter-spacing:.04em}
+.camp{background:var(--sup);border-radius:14px;padding:0 14px;margin-bottom:10px}
+.camp>textarea{width:100%;border:0;outline:0;background:none;padding:12px 0;resize:none;display:block}
+.fila{display:flex;align-items:center;gap:10px;min-height:48px;border-top:.5px solid var(--vora);width:100%}
+.camp>.fila:first-child,.camp>textarea+.fila:first-child{border-top:0}
+.camp>:first-child{border-top:0}
+.fila .lb{flex:1;color:var(--tx)}
+.fila input:not(.sw),.fila select{border:0;outline:0;background:none;padding:8px 0;min-width:0}
+.fila select,.fila input[type=date],.fila input[type=time]{text-align:right;color:var(--tx2)}
+.fila input.ampli{flex:1}
+.fila input.num{width:46px;text-align:center;background:var(--gris);border-radius:8px;padding:4px}
+.fila.perill-t{color:var(--perill)}
+.fila .ico{color:var(--tx2)}
+.fila .ico.ple{color:var(--estrela)}
+.desc{font-size:13px;color:var(--tx2);margin:-4px 6px 10px}
+.persones{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
+.pp{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid transparent;display:inline-flex;align-items:center;gap:4px}
+.pp.off{background:var(--sup)!important;color:var(--tx2)!important;border-color:var(--vora2)}
+.boto{height:48px;border-radius:14px;padding:0 16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.boto.pri{background:var(--fosc);color:#fff}
+.boto.sec{background:var(--sup);border:.5px solid var(--vora2)}
+.boto.perill{color:var(--perill)}
+.accions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.err{color:var(--perill);font-size:14px;margin:0 6px 8px;display:none}
+.err.vis{display:block}
+.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:#E2E1DC;position:relative;transition:background .2s;flex:none;margin:0;cursor:pointer}
+.sw:checked{background:var(--ok)}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw:checked::after{left:22px}
+#capa{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;align-items:flex-end;justify-content:center;z-index:10}
+#capa.obert{display:flex}
+.full{background:var(--fons);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.agafa{width:38px;height:5px;border-radius:3px;background:var(--vora2);margin:2px auto 8px}
+.cap-full{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;min-height:40px}
+.cap-full b{font-size:17px}
+.btx{color:var(--tx2);padding:8px 4px;font-size:16px}
+.btx.fort{color:var(--tx);font-weight:700}
+.tf{font-size:18px;margin:4px 6px 12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);background:#1d1d1b;color:#fff;border-radius:14px;padding:11px 16px;display:none;gap:16px;align-items:center;font-size:15px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#toast.vis{display:flex}
+#toast button{color:#9FE1CB;font-weight:700;white-space:nowrap}
+.fet-r .tx{color:var(--tx2)}
+.estat-drive{display:flex;align-items:center;gap:10px;padding:12px 0}
+.estat-drive .punt{position:static;border:0;width:10px;height:10px;flex:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="capa"></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const DIES_HISTORIAL = 10;
+const SECCIONS = {
+  hui:       {nom:'Hui',           color:'blue',    icona:'sun',       tipus:'tasques'},
+  pendent:   {nom:'Pendent',       color:'orange',  icona:'bolt',      tipus:'tasques'},
+  carteia:   {nom:'Carteia',       color:'aqua',    icona:'users',     tipus:'llista'},
+  calendari: {nom:'Calendari',     color:'violet',  icona:'calendar',  tipus:'calendari'},
+  llarg:     {nom:'Llarg termini', color:'magenta', icona:'hourglass', tipus:'llista'},
+};
+const ORDRE = ['hui','pendent','carteia','calendari','llarg'];
+const LS = 'coses.dades', LS_DRIVE = 'coses.drive', LS_BRUT = 'coses.brut';
+const MESOS = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+const MESOS_C = ['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'];
+const DS = ['dg','dl','dt','dc','dj','dv','ds'];
+const DL = ['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
+const COLORS_P = [['#FBEAF0','#993556'],['#E1F5EE','#0F6E56'],['#FAEEDA','#854F0B'],['#E6F1FB','#185FA5'],['#EEEDFE','#534AB7'],['#EAF3DE','#3B6D11']];
+
+const ICONES = {
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>',
+  adjust:'<circle cx="15" cy="6" r="2"/><path d="M4 6h9M17 6h3"/><circle cx="8" cy="12" r="2"/><path d="M4 12h2M10 12h10"/><circle cx="16" cy="18" r="2"/><path d="M4 18h10M18 18h2"/>',
+  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  history:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l3 2"/>',
+  dots:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  bolt:'<path d="M13 3L5 13.5h6.5L10.5 21 19 10.5h-6.5z"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2c2.1.7 3.5 2.8 3.5 5.8"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  hourglass:'<path d="M6.5 3h11M6.5 21h11M7.5 3v2.5c0 3 4.5 4 4.5 6.5s-4.5 3.5-4.5 6.5V21M16.5 3v2.5c0 3-4.5 4-4.5 6.5s4.5 3.5 4.5 6.5V21"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  cloud:'<path d="M7 18.5a4.5 4.5 0 0 1-.7-8.9 6 6 0 0 1 11.5 1.6 3.7 3.7 0 0 1-.3 7.3z"/>',
+  down:'<path d="M6 9l6 6 6-6"/>',
+  up:'<path d="M6 15l6-6 6 6"/>',
+  list:'<path d="M11 6h9M11 12h9M11 18h9M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>',
+  move:'<path d="M5 12h14M14 7l5 5-5 5"/>',
+  download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  upload:'<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>',
+  note:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>',
+};
+const I = (n, c='') => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]||''}</svg>`;
+const $ = s => document.querySelector(s);
+const app = $('#app'), capa = $('#capa');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const copia = o => JSON.parse(JSON.stringify(o));
+
+/* ---------- Dates ---------- */
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const avui = () => iso(new Date());
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const dies = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const deMes = m => (/^[aeiouàèéíòóú]/i.test(MESOS[m]) ? "d'" : 'de ') + MESOS[m];
+const nomMes = ym => { const [y,m] = ym.split('-').map(Number); const n = MESOS[m-1]; return n[0].toUpperCase() + n.slice(1) + ' ' + y; };
+function dataText(it) {
+  const d = parseD(it.data); let t = `${DS[d.getDay()]} ${d.getDate()}`;
+  if (it.fi && it.fi !== it.data) {
+    const f = parseD(it.fi);
+    t += f.getMonth() === d.getMonth() ? ` – ${DS[f.getDay()]} ${f.getDate()} ${deMes(f.getMonth())}`
+                                       : ` ${deMes(d.getMonth())} – ${DS[f.getDay()]} ${f.getDate()} ${deMes(f.getMonth())}`;
+  } else t += ' ' + deMes(d.getMonth());
+  if (it.hora) t += ' · ' + it.hora;
+  return t;
+}
+function compte(it) {
+  const h = avui(), fi = it.fi || it.data;
+  if (it.data <= h && h <= fi) return {t: it.data === fi ? 'Hui' : 'Ara', cls:'ara'};
+  const n = dies(h, it.data);
+  if (n === 1) return {t:'Demà', cls:'prop'};
+  if (n <= 30) return {t:`${n} dies`, cls: n <= 3 ? 'prop' : ''};
+  if (n <= 60) return {t:`${Math.round(n/7)} setm.`, cls:''};
+  return {t:`${Math.round(n/30.4)} mesos`, cls:''};
+}
+function compteLlarg(it) {
+  const h = avui(), fi = it.fi || it.data;
+  if (it.data <= h && h <= fi) return it.data === fi ? 'hui' : 'ara mateix';
+  const n = dies(h, it.data);
+  return n === 1 ? 'demà' : `d'ací ${n} dies`;
+}
+
+/* ---------- Estat ---------- */
+function estatBuit() {
+  return {v:1, updatedAt:0, huiActiu:false, persones:[],
+    grups:{pendent:[{id:'g-personal', nom:'Personal'}], hui:[]}, items:[], fetes:[]};
+}
+function normalitzar(s) {
+  const b = estatBuit(); s = Object.assign(b, s);
+  s.grups = Object.assign(estatBuit().grups, s.grups || {});
+  for (const k of ['items','fetes','persones']) if (!Array.isArray(s[k])) s[k] = [];
+  return s;
+}
+function carregar() {
+  try { const s = JSON.parse(localStorage.getItem(LS)); if (s && Array.isArray(s.items)) return normalitzar(s); } catch (e) {}
+  return estatBuit();
+}
+let S = carregar();
+function desar() { S.updatedAt = Date.now(); localStorage.setItem(LS, JSON.stringify(S)); marcarBrut(); }
+
+let estatAbans = null;
+function abans() { estatAbans = JSON.stringify(S); }
+function desfer() { if (!estatAbans) return; S = normalitzar(JSON.parse(estatAbans)); estatAbans = null; desar(); render(); toast('Desfet'); }
+
+function netejar() {
+  const h = avui(); let canvi = false;
+  S.items = S.items.filter(it => {
+    if (it.s === 'calendari' && it.data && !it.noAuto && (it.fi || it.data) < h) {
+      const d = parseD(it.fi || it.data); d.setDate(d.getDate() + 1);
+      S.fetes.push({...it, completatEl:d.getTime(), motiu:'passat'}); canvi = true; return false;
+    }
+    return true;
+  });
+  const limit = Date.now() - DIES_HISTORIAL * 864e5, n = S.fetes.length;
+  S.fetes = S.fetes.filter(f => f.completatEl >= limit);
+  if (S.fetes.length !== n) canvi = true;
+  if (canvi) desar();
+}
+
+const itemsDe = s => S.items.filter(i => i.s === s);
+const grupsDe = s => S.grups[s] || [];
+const ordenar = its => [...its].sort((a,b) => (b.imp?1:0) - (a.imp?1:0) || (a.creat||0) - (b.creat||0));
+const ordenarCal = its => [...its].sort((a,b) => (a.data||'').localeCompare(b.data||'') || (a.hora||'').localeCompare(b.hora||'') || (a.creat||0)-(b.creat||0));
+function proximes(n) { const h = avui(); return ordenarCal(itemsDe('calendari').filter(i => i.data && (i.fi || i.data) >= h)).slice(0, n); }
+function grupEquivalent(sVella, gVell, sNova) {
+  const gs = grupsDe(sNova); const nom = grupsDe(sVella).find(g => g.id === gVell)?.nom;
+  return (gs.find(g => g.nom === nom) || gs[0])?.id || null;
+}
+function colorPersona(p) { let h = 0; for (const c of p) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS_P[h % COLORS_P.length]; }
+const xipPersona = p => { const [b,t] = colorPersona(p); return `<span class="xip" style="background:${b};color:${t}">${I('user','mini')}${esc(p)}</span>`; };
+
+/* ---------- Navegació ---------- */
+let vista = {pantalla:'inici'};
+function anar(pantalla, extra = {}) { vista = {pantalla, ...extra}; history.pushState(copia(vista), ''); render(); window.scrollTo(0, 0); }
+window.addEventListener('popstate', e => { tancarFull(); vista = e.state || {pantalla:'inici'}; render(); });
+history.replaceState({pantalla:'inici'}, '');
+
+function render() {
+  const p = vista.pantalla;
+  if (p === 'seccio' && !SECCIONS[vista.sec]) vista = {pantalla:'inici'};
+  if (vista.sec === 'hui' && !S.huiActiu && p !== 'fetes') vista = {pantalla:'inici'};
+  app.className = vista.sec && p !== 'inici' ? 'c-' + SECCIONS[vista.sec].color : '';
+  app.innerHTML = p === 'seccio' ? rSeccio() : p === 'fetes' ? rFetes() : p === 'cerca' ? rCerca() : p === 'ajustos' ? rAjustos() : rInici();
+}
+
+/* ---------- Inici ---------- */
+function rInici() {
+  const d = new Date();
+  let h = `<div class="cap"><div style="flex:1"><div class="data-avui">${DL[d.getDay()]}, ${d.getDate()} ${deMes(d.getMonth())}</div><h1>Les meues coses</h1></div>
+    ${botoSync()}
+    <button class="bi" data-a="cerca" aria-label="Cerca">${I('search')}</button>
+    <button class="bi" data-a="ajustos" aria-label="Ajustos">${I('adjust')}</button></div>`;
+  const px = proximes(3);
+  if (px.length) {
+    const p = px[0];
+    h += `<button class="prox c-violet" data-a="obrir" data-id="${p.id}"><span class="petit">Pròxima data · ${compteLlarg(p)}</span><span class="gran">${esc(p.t)}</span><span class="petit">${dataText(p)}</span></button>`;
+    h += `<div class="despres">${px.slice(1).map(q => { const qd = parseD(q.data); return `<button class="dp" data-a="obrir" data-id="${q.id}"><span class="dpd">${qd.getDate()} ${MESOS_C[qd.getMonth()]}</span><span>${esc(q.t)}</span></button>`; }).join('')}</div>`;
+  }
+  h += `<div class="targetes">${S.huiActiu ? rTargeta('hui', true) : ''}${['pendent','carteia','calendari','llarg'].map(k => rTargeta(k)).join('')}</div>`;
+  if (!S.huiActiu) h += `<button class="enllac" data-a="hui-on">${I('sun')} Activa la carpeta Hui</button>`;
+  return h;
+}
+function rTargeta(k, ample) {
+  const sc = SECCIONS[k], its = itemsDe(k); let sub;
+  if (sc.tipus === 'tasques') { const imp = its.filter(i => i.imp).length; sub = imp ? `${imp} important${imp > 1 ? 's' : ''}` : 'pendents'; }
+  else if (k === 'calendari') { const m = avui().slice(0, 7); sub = `${its.filter(i => (i.data||'').slice(0, 7) === m).length} aquest mes`; }
+  else sub = its.length === 1 ? 'cosa' : 'coses';
+  return `<button class="tg c-${sc.color}${ample ? ' ample' : ''}" data-a="sec" data-s="${k}">${I(sc.icona)}<span class="nom">${sc.nom}</span><span class="n">${its.length}</span><span class="sub">${sub}</span></button>`;
+}
+
+/* ---------- Secció ---------- */
+function rSeccio() {
+  const id = vista.sec, sc = SECCIONS[id];
+  let its = itemsDe(id);
+  const persones = [...new Set(its.flatMap(i => i.resp || []))].sort();
+  if (vista.filtre && !persones.includes(vista.filtre)) vista.filtre = '';
+  if (vista.filtre) its = its.filter(i => (i.resp || []).includes(vista.filtre));
+  const nf = S.fetes.filter(f => f.s === id).length;
+  let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>${I(sc.icona)}${sc.nom}</h1>
+    <button class="bi" data-a="fetes" aria-label="Completades">${I('history')}${nf ? `<span class="bombolla">${nf}</span>` : ''}</button>
+    <button class="bi" data-a="menu" aria-label="Més opcions">${I('dots')}</button></div>`;
+  if (persones.length) h += `<div class="filtres"><button class="fx${!vista.filtre ? ' on' : ''}" data-a="filtre" data-p="">Tot</button>${persones.map(p => `<button class="fx${vista.filtre === p ? ' on' : ''}" data-a="filtre" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;
+  if (sc.tipus === 'tasques') h += rTasques(id, its);
+  else if (!its.length) h += `<div class="buit">No hi ha res pendent ací. Toca + per afegir-hi alguna cosa.</div>`;
+  else if (sc.tipus === 'calendari') h += rCalendari(its);
+  else h += `<div class="llista">${ordenar(its).map(rItem).join('')}</div>`;
+  h += `<button class="enllac" data-a="fetes">${I('history')} Completades dels últims ${DIES_HISTORIAL} dies (${nf})</button>`;
+  h += `<button class="fab" data-a="nou" aria-label="Afegeix">${I('plus')}</button>`;
+  return h;
+}
+function rTasques(id, its) {
+  const gs = grupsDe(id); let h = '';
+  for (const g of gs) {
+    const gi = ordenar(its.filter(i => i.g === g.id));
+    h += `<div class="grup"><span>${esc(g.nom)}</span><button class="bi petit" data-a="nou" data-g="${g.id}" aria-label="Afegeix a ${esc(g.nom)}">${I('plus')}</button></div>
+      <div class="llista">${gi.map(rItem).join('') || '<div class="buit-g">Res pendent</div>'}</div>`;
+  }
+  const sense = its.filter(i => !gs.some(g => g.id === i.g));
+  if (sense.length) h += `<div class="grup"><span>Sense grup</span></div><div class="llista">${ordenar(sense).map(rItem).join('')}</div>`;
+  return h;
+}
+function rMeta(it) {
+  let m = '';
+  if (it.s === 'calendari' && it.hora) m += `<span class="xip">${I('clock','mini')}${esc(it.hora)}</span>`;
+  const subs = it.subs || [];
+  if (subs.length) { const f = subs.filter(s => s.fet).length; m += `<button class="xip${f === subs.length ? ' ple' : ''}" data-a="plega" data-id="${it.id}">${I('list','mini')}${f}/${subs.length}${I(it.obert ? 'up' : 'down','mini')}</button>`; }
+  if (it.comp) m += `<button class="xip${it.comp.n >= it.comp.de ? ' ple' : ''}" data-a="mes" data-id="${it.id}" aria-label="Suma un">${it.comp.n}/${it.comp.de}${it.comp.n < it.comp.de ? I('plus','mini') : I('check','mini')}</button>`;
+  for (const p of it.resp || []) m += xipPersona(p);
+  return m ? `<div class="meta">${m}</div>` : '';
+}
+function rSubs(it) {
+  if (!it.obert || !(it.subs || []).length) return '';
+  const subs = [...it.subs].sort((a,b) => (a.fet?1:0) - (b.fet?1:0));
+  return `<div class="subs">${subs.map(s => `<div class="sub${s.fet ? ' fet' : ''}"><button class="ck sm${s.fet ? ' fet' : ''}" data-a="sub" data-id="${it.id}" data-sub="${s.id}" aria-label="Subtasca feta">${s.fet ? I('check','mini') : ''}</button><span>${esc(s.t)}</span></div>`).join('')}</div>`;
+}
+function rItem(it) {
+  if (it.s === 'calendari') return rEsdev(it);
+  const tasques = SECCIONS[it.s].tipus === 'tasques';
+  return `<div class="it${it.imp ? ' imp' : ''}"><button class="ck" data-a="fet" data-id="${it.id}" aria-label="Marca com a fet"></button>
+    <div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}</div>${it.nota ? `<div class="nota">${esc(it.nota)}</div>` : ''}${rMeta(it)}</div>
+    ${tasques ? `<button class="est${it.imp ? ' on' : ''}" data-a="imp" data-id="${it.id}" aria-label="Important">${I('star', it.imp ? 'ple' : '')}</button>` : ''}</div>${rSubs(it)}`;
+}
+function rEsdev(it) {
+  const d = parseD(it.data), f = it.fi && it.fi !== it.data ? parseD(it.fi) : null, c = compte(it);
+  const dia = f ? `<div class="dia rang"><b>${d.getDate()}–${f.getDate()}</b><small>${f.getMonth() === d.getMonth() ? DS[d.getDay()] + '–' + DS[f.getDay()] : MESOS_C[d.getMonth()] + '–' + MESOS_C[f.getMonth()]}</small></div>`
+                : `<div class="dia"><b>${d.getDate()}</b><small>${DS[d.getDay()]}</small></div>`;
+  return `<div class="it">${dia}<div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}</div>${it.nota ? `<div class="nota">${esc(it.nota)}</div>` : ''}${rMeta(it)}</div><span class="compte ${c.cls}">${c.t}</span></div>${rSubs(it)}`;
+}
+function rCalendari(its) {
+  let h = '', mes = '';
+  for (const it of ordenarCal(its)) {
+    const m = it.data.slice(0, 7);
+    if (m !== mes) { if (mes) h += '</div>'; mes = m; h += `<div class="mes">${nomMes(m)}</div><div class="llista">`; }
+    h += rEsdev(it);
+  }
+  return h + (mes ? '</div>' : '');
+}
+
+/* ---------- Completades ---------- */
+function rFetes() {
+  const id = vista.sec, sc = SECCIONS[id];
+  const fs = S.fetes.filter(f => f.s === id).sort((a,b) => b.completatEl - a.completatEl);
+  let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>${I('history')}Completades</h1></div>
+    <p class="desc">De ${sc.nom}. Es guarden ${DIES_HISTORIAL} dies i després s'esborren soles. Si en vas marcar alguna sense voler, la pots restaurar.</p>`;
+  if (!fs.length) return h + `<div class="buit">No hi ha res completat en els últims ${DIES_HISTORIAL} dies.</div>`;
+  h += `<div class="llista">${fs.map(f => {
+    const n = Math.floor((Date.now() - f.completatEl) / 864e5), queden = Math.max(1, DIES_HISTORIAL - n);
+    const quan = n <= 0 ? 'hui' : n === 1 ? 'ahir' : `fa ${n} dies`;
+    const com = f.motiu === 'eliminat' ? `Eliminat ${quan}` : f.motiu === 'passat' ? 'Data passada' : `Fet ${quan}`;
+    return `<div class="it fet-r"><div class="cos"><div class="tx">${esc(f.t)}</div><div class="meta"><span class="xip">${com}</span>${f.s === 'calendari' && f.data ? `<span class="xip">${dataText(f)}</span>` : ''}<span class="xip">S'esborra en ${queden} ${queden === 1 ? 'dia' : 'dies'}</span></div></div>
+      <button class="bi petit" data-a="restaura" data-id="${f.id}" aria-label="Restaura">${I('undo')}</button>
+      <button class="bi petit" data-a="esborra" data-id="${f.id}" aria-label="Esborra per sempre">${I('trash')}</button></div>`;
+  }).join('')}</div>`;
+  return h;
+}
+
+/* ---------- Cerca ---------- */
+function rCerca() {
+  return `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button>
+    <label class="cercador">${I('search')}<input id="q" type="search" placeholder="Busca a totes les seccions" autocomplete="off" enterkeyhint="search" value="${esc(vista.q || '')}"></label></div>
+    <div id="res">${rResultats(vista.q || '')}</div>`;
+}
+function textDe(i) { return norm([i.t, i.nota, ...(i.resp || []), ...(i.subs || []).map(s => s.t)].join(' ')); }
+function rResultats(q) {
+  q = norm(q.trim());
+  if (!q) return '<p class="pista">Escriu una paraula per a buscar-la a totes les seccions, també dins de les subtasques i les notes.</p>';
+  let h = '', total = 0;
+  for (const k of ORDRE) {
+    if (k === 'hui' && !S.huiActiu) continue;
+    const r = itemsDe(k).filter(i => textDe(i).includes(q)); if (!r.length) continue; total += r.length;
+    const sc = SECCIONS[k];
+    h += `<div class="seccio-r c-${sc.color}">${I(sc.icona)}${sc.nom}</div><div class="llista c-${sc.color}">${(k === 'calendari' ? ordenarCal(r) : ordenar(r)).map(rItem).join('')}</div>`;
+  }
+  const fs = S.fetes.filter(f => textDe(f).includes(q));
+  if (fs.length) { total += fs.length; h += `<div class="seccio-r">${I('history')}Completades</div><div class="llista">${fs.map(f => `<div class="it fet-r"><div class="cos" data-a="veure-fetes" data-s="${f.s}"><div class="tx">${esc(f.t)}</div><div class="meta"><span class="xip">${SECCIONS[f.s]?.nom || ''}</span></div></div></div>`).join('')}</div>`; }
+  return total ? h : '<p class="pista">No hi ha res amb eixa paraula.</p>';
+}
+
+/* ---------- Ajustos ---------- */
+function rAjustos() {
+  const estTxt = {off:'No connectat', ok:'Tot està guardat a Google Drive', pendent:'Hi ha canvis pendents de pujar', sync:'Sincronitzant…', error:'No s\'ha pogut connectar'}[syncEstat];
+  let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>Ajustos</h1></div>`;
+  h += `<div class="etq">Carpeta Hui</div><div class="camp"><label class="fila"><span class="lb">Mostra la carpeta Hui</span><input type="checkbox" class="sw" id="sw-hui" ${S.huiActiu ? 'checked' : ''}></label></div>
+    <p class="desc">Una carpeta com Pendent per a organitzar un dia concret. Quan la desactives, pots tornar el que quede a Pendent.</p>`;
+  h += `<div class="etq">Còpia a Google Drive</div><div class="camp">`;
+  if (!drive.url) {
+    h += `<div class="fila"><input class="ampli" id="in-url" placeholder="Enllaç de l'Apps Script (https://script.google.com/…)" autocomplete="off" autocapitalize="off"></div>
+      <div class="fila"><input class="ampli" id="in-clau" placeholder="Clau" autocomplete="off" autocapitalize="off"></div></div>
+      <button class="boto pri" data-a="drive-connecta">${I('cloud')} Connecta amb Drive</button>
+      <p class="desc" style="margin-top:8px">L'enllaç i la clau els tens a les instruccions. Quan estiga connectat, cada canvi es puja sol a Drive.</p>`;
+  } else {
+    const fa = drive.ultima ? haFet(drive.ultima) : 'mai';
+    h += `<div class="estat-drive"><span class="punt ${syncEstat}"></span><div style="flex:1"><div>${estTxt}</div><div class="desc" style="margin:2px 0 0">Última connexió: ${fa}${syncEstat === 'error' && drive.error ? ' · ' + esc(drive.error) : ''}</div></div></div>
+      <button class="fila" data-a="drive-sync">${I('cloud')} Sincronitza ara</button>
+      <button class="fila perill-t" data-a="drive-off">${I('x')} Desconnecta</button></div>`;
+  }
+  h += `<div class="etq">Persones</div><div class="camp"><div class="persones">${S.persones.length ? S.persones.map(p => { const [b,t] = colorPersona(p); return `<button class="pp" style="background:${b};color:${t}" data-a="persona-x" data-p="${esc(p)}">${esc(p)} ${I('x','mini')}</button>`; }).join('') : '<span class="desc" style="margin:0">Encara no n\'hi ha cap.</span>'}</div>
+    <div class="fila"><input class="ampli" id="in-pers" placeholder="Afegeix una persona" enterkeyhint="done"><button class="bi petit" data-a="persona-nova" aria-label="Afegeix">${I('plus')}</button></div></div>
+    <p class="desc">Són els noms que pots posar com a responsables de cada cosa.</p>`;
+  h += `<div class="etq">Còpia manual</div><div class="camp">
+    <button class="fila" data-a="exporta">${I('download')} Descarrega una còpia</button>
+    <button class="fila" data-a="importa">${I('upload')} Restaura una còpia</button></div>
+    <input type="file" id="fitxer" accept="application/json,.json" hidden>`;
+  return h;
+}
+function haFet(t) { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'ara mateix' : m < 60 ? `fa ${m} min` : m < 1440 ? `fa ${Math.round(m/60)} h` : `fa ${Math.round(m/1440)} dies`; }
+
+/* ---------- Full inferior (editor i menú) ---------- */
+function mostrarFull(html) {
+  const vell = capa.querySelector('.full'); const scroll = vell ? vell.scrollTop : 0;
+  $('#toast').classList.remove('vis');
+  capa.innerHTML = `<div class="full">${html}</div>`; capa.classList.add('obert');
+  capa.querySelector('.full').scrollTop = scroll;
+  capa.querySelectorAll('textarea').forEach(autosize);
+}
+function tancarFull() { capa.classList.remove('obert'); capa.innerHTML = ''; ed = null; }
+function autosize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+
+let ed = null;
+function obrirEditor(item, def = {}) {
+  if (item) ed = copia(item);
+  else {
+    const s = def.s || 'pendent';
+    ed = {id:null, s, g: SECCIONS[s].tipus === 'tasques' ? (def.g || grupsDe(s)[0]?.id || null) : null, t:'', nota:'', imp:false,
+          data: s === 'calendari' ? avui() : '', fi:'', hora:'', resp:[], subs:[], comp:null};
+    ed._nou = true;
+  }
+  ed.subs = ed.subs || []; ed.resp = ed.resp || [];
+  rEditor();
+  if (ed._nou) $('#ed-t')?.focus();
+}
+function rEditor() {
+  const sc = SECCIONS[ed.s];
+  let h = `<div class="agafa"></div><div class="cap-full"><button class="btx" data-a="ed-cancel">Cancel·la</button><b>${ed._nou ? 'Nova' : 'Edita'}</b><button class="btx fort" data-a="ed-desa">Desa</button></div>
+    <div class="err" id="ed-err"></div>
+    <div class="camp"><textarea id="ed-t" data-f="t" rows="1" placeholder="${ed.s === 'calendari' ? 'Què hi ha eixe dia?' : 'Què has de fer?'}">${esc(ed.t)}</textarea></div>`;
+  if (sc.tipus === 'calendari') h += `<div class="camp">
+      <label class="fila"><span class="lb">Data</span><input type="date" data-f="data" value="${esc(ed.data)}"></label>
+      <label class="fila"><span class="lb">Fins a (opcional)</span><input type="date" data-f="fi" value="${esc(ed.fi)}"></label>
+      <label class="fila"><span class="lb">Hora (opcional)</span><input type="time" data-f="hora" value="${esc(ed.hora)}"></label></div>`;
+  if (sc.tipus === 'tasques') h += `<div class="camp"><label class="fila"><span class="lb" style="display:flex;align-items:center;gap:8px;color:var(--estrela)">${I('star','ple')}<span style="color:var(--tx)">Important</span></span><input type="checkbox" class="sw" data-f="imp" ${ed.imp ? 'checked' : ''}></label></div>`;
+  h += `<div class="camp"><textarea data-f="nota" rows="1" placeholder="Nota (opcional)">${esc(ed.nota)}</textarea></div>`;
+  // Responsables
+  const totes = [...new Set([...S.persones, ...ed.resp])];
+  h += `<div class="etq">Responsable</div><div class="camp"><div class="persones">${totes.map(p => { const [b,t] = colorPersona(p); const on = ed.resp.includes(p); return `<button class="pp${on ? '' : ' off'}" style="background:${b};color:${t}" data-a="ed-resp" data-p="${esc(p)}">${on ? I('check','mini') : ''}${esc(p)}</button>`; }).join('') || '<span class="desc" style="margin:0">Encara no hi ha cap persona.</span>'}</div>
+    <div class="fila"><input class="ampli" id="ed-npers" placeholder="Nova persona" enterkeyhint="done"><button class="bi petit" data-a="ed-pers-afegir" aria-label="Afegeix persona">${I('plus')}</button></div></div>`;
+  // Subtasques
+  h += `<div class="etq">Subtasques</div><div class="camp">${ed.subs.map(s => `<div class="fila"><button class="ck sm${s.fet ? ' fet' : ''}" style="--cf:var(--ok)" data-a="ed-sub-fet" data-sub="${s.id}" aria-label="Feta">${s.fet ? I('check','mini') : ''}</button><input class="ampli" data-subt="${s.id}" value="${esc(s.t)}"><button class="bi petit" data-a="ed-sub-x" data-sub="${s.id}" aria-label="Treu">${I('x')}</button></div>`).join('')}
+    <div class="fila"><input class="ampli" id="ed-nsub" placeholder="Afegeix una subtasca" enterkeyhint="done"><button class="bi petit" data-a="ed-sub-afegir" aria-label="Afegeix subtasca">${I('plus')}</button></div></div>`;
+  // Comptador
+  h += `<div class="etq">Comptador</div><div class="camp">`;
+  if (ed.comp) h += `<div class="fila"><span class="lb">Fets</span><button class="bi petit" data-a="ed-comp-menys" aria-label="Resta">−</button><b style="min-width:22px;text-align:center">${ed.comp.n}</b><span style="color:var(--tx2)">de</span><input type="number" inputmode="numeric" min="1" class="num" data-compde value="${ed.comp.de}"><button class="bi petit" data-a="ed-comp-mes" aria-label="Suma">+</button></div>
+      <button class="fila perill-t" data-a="ed-comp-off">${I('x')} Treu el comptador</button></div>`;
+  else h += `<button class="fila" data-a="ed-comp-on">${I('plus')} Afegeix un comptador (per exemple, 5 exercicis)</button></div>`;
+  // Moure
+  h += `<div class="etq">On va</div><div class="camp"><label class="fila"><span class="lb">Secció</span><select data-f="s">${ORDRE.filter(k => k !== 'hui' || S.huiActiu || ed.s === 'hui').map(k => `<option value="${k}"${k === ed.s ? ' selected' : ''}>${SECCIONS[k].nom}</option>`).join('')}</select></label>`;
+  if (sc.tipus === 'tasques') h += `<label class="fila"><span class="lb">Grup</span><select data-f="g">${grupsDe(ed.s).map(g => `<option value="${g.id}"${g.id === ed.g ? ' selected' : ''}>${esc(g.nom)}</option>`).join('')}</select></label>`;
+  h += `</div><button class="boto pri" data-a="ed-desa" style="margin-top:14px">Desa</button>`;
+  if (!ed._nou) h += `<div class="accions"><button class="boto sec" data-a="ed-completar">${I('check')} Fet</button><button class="boto sec perill" data-a="ed-eliminar">${I('trash')} Elimina</button></div>`;
+  mostrarFull(h);
+}
+function errorEditor(msg) { const e = $('#ed-err'); if (e) { e.textContent = msg; e.classList.add('vis'); capa.querySelector('.full').scrollTop = 0; } }
+function desaEditor() {
+  const t = (ed.t || '').trim();
+  if (!t) return errorEditor(ed.s === 'calendari' ? 'Escriu què hi ha eixe dia.' : 'Escriu què has de fer.');
+  if (ed.s === 'calendari' && !ed.data) return errorEditor('Posa una data.');
+  abans();
+  const it = copia(ed); delete it._nou;
+  it.t = t; it.nota = (it.nota || '').trim();
+  it.subs = it.subs.map(s => ({...s, t:(s.t || '').trim()})).filter(s => s.t);
+  if (it.s === 'calendari') { if (it.fi && it.fi < it.data) [it.data, it.fi] = [it.fi, it.data]; if (it.fi === it.data) it.fi = ''; }
+  else { it.data = ''; it.fi = ''; it.hora = ''; }
+  if (SECCIONS[it.s].tipus !== 'tasques') { it.g = null; it.imp = false; }
+  for (const p of it.resp) if (!S.persones.includes(p)) S.persones.push(p);
+  let msg = 'Desat';
+  if (ed._nou) { it.id = uid(); it.creat = Date.now(); S.items.push(it); msg = 'Afegit a ' + SECCIONS[it.s].nom; }
+  else {
+    const i = S.items.findIndex(x => x.id === it.id); const vella = S.items[i]?.s;
+    if (i >= 0) S.items[i] = it; if (vella && vella !== it.s) msg = 'Mogut a ' + SECCIONS[it.s].nom;
+  }
+  desar(); tancarFull(); render(); toast(msg, {desfer:true});
+}
+
+function obrirMenu() {
+  const id = vista.sec, sc = SECCIONS[id];
+  let h = `<div class="agafa"></div><h3 class="tf">${sc.nom}</h3><div class="camp">
+    <button class="fila" data-a="fetes">${I('history')} Veure les completades</button>`;
+  if (sc.tipus === 'tasques') h += `<button class="fila" data-a="grup-nou">${I('plus')} Nou grup</button>`;
+  if (id === 'hui') h += `<button class="fila perill-t" data-a="hui-off">${I('sun')} Desactiva la carpeta Hui</button>`;
+  h += `</div>`;
+  if (sc.tipus === 'tasques') h += `<div class="etq">Grups</div><div class="camp">${grupsDe(id).map(g => `<div class="fila"><span class="lb">${esc(g.nom)}</span><button class="bi petit" data-a="grup-nom" data-g="${g.id}" aria-label="Canvia el nom">${I('edit')}</button><button class="bi petit" data-a="grup-x" data-g="${g.id}" aria-label="Elimina el grup">${I('trash')}</button></div>`).join('')}</div>`;
+  h += `<button class="boto sec" data-a="tanca" style="margin-top:8px">Tanca</button>`;
+  mostrarFull(h);
+}
+
+/* ---------- Accions ---------- */
+function completar(id, motiu = 'fet') {
+  const i = S.items.findIndex(x => x.id === id); if (i < 0) return;
+  abans();
+  const [it] = S.items.splice(i, 1);
+  S.fetes.push({...it, completatEl:Date.now(), motiu});
+  desar(); render();
+  toast(motiu === 'eliminat' ? 'Eliminat. El tens a Completades 10 dies.' : 'Fet', {desfer:true});
+}
+function restaurar(id) {
+  const i = S.fetes.findIndex(x => x.id === id); if (i < 0) return;
+  abans();
+  const [f] = S.fetes.splice(i, 1); const motiu = f.motiu; delete f.completatEl; delete f.motiu;
+  if (f.s === 'hui' && !S.huiActiu) { f.g = grupEquivalent('hui', f.g, 'pendent'); f.s = 'pendent'; }
+  if (SECCIONS[f.s].tipus === 'tasques' && !grupsDe(f.s).some(g => g.id === f.g)) f.g = grupsDe(f.s)[0]?.id || null;
+  if (motiu === 'passat') f.noAuto = true;
+  S.items.push(f); desar(); render(); toast('Restaurat a ' + SECCIONS[f.s].nom, {desfer:true});
+}
+function activarHui(on) {
+  abans();
+  if (on) {
+    S.huiActiu = true;
+    if (!grupsDe('hui').length) S.grups.hui = grupsDe('pendent').map(g => ({id:'h' + uid(), nom:g.nom}));
+    desar(); render(); toast('Carpeta Hui activada', {desfer:true});
+  } else {
+    const q = itemsDe('hui');
+    if (q.length && confirm(`Queden ${q.length} coses a Hui. Vols tornar-les a Pendent?`))
+      q.forEach(i => { i.g = grupEquivalent('hui', i.g, 'pendent'); i.s = 'pendent'; });
+    S.huiActiu = false; desar(); tancarFull();
+    if (vista.sec === 'hui') { vista = {pantalla:'inici'}; history.replaceState(copia(vista), ''); }
+    render(); toast('Carpeta Hui amagada', {desfer:true});
+  }
+}
+
+let tToast, accioToast = null;
+function toast(msg, o = {}) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>${o.accio ? `<button data-a="toast-accio">${esc(o.accio.text)}</button>` : ''}${o.desfer ? '<button data-a="desfer">Desfés</button>' : ''}`;
+  accioToast = o.accio?.fn || null; t.classList.add('vis'); clearTimeout(tToast);
+  tToast = setTimeout(() => t.classList.remove('vis'), (o.desfer || o.accio) ? 5000 : 2200);
+}
+
+document.addEventListener('click', e => {
+  if (e.target === capa) { tancarFull(); return; }
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, id = b.dataset.id;
+  const it = id ? S.items.find(x => x.id === id) : null;
+  switch (a) {
+    case 'sec': anar('seccio', {sec:b.dataset.s, filtre:''}); break;
+    case 'enrere': history.length > 1 ? history.back() : anar('inici'); break;
+    case 'cerca': anar('cerca', {q:''}); setTimeout(() => $('#q')?.focus(), 0); $('#q')?.focus(); break;
+    case 'ajustos': anar('ajustos'); break;
+    case 'fetes': tancarFull(); anar('fetes', {sec:vista.sec}); break;
+    case 'veure-fetes': anar('fetes', {sec:b.dataset.s}); break;
+    case 'menu': obrirMenu(); break;
+    case 'tanca': tancarFull(); break;
+    case 'filtre': vista.filtre = b.dataset.p; history.replaceState(copia(vista), ''); render(); break;
+    case 'nou': obrirEditor(null, {s:vista.sec, g:b.dataset.g}); break;
+    case 'obrir': if (it) obrirEditor(it); break;
+    case 'fet': b.classList.add('fet'); b.innerHTML = I('check','mini'); b.closest('.it')?.classList.add('sortint'); setTimeout(() => completar(id), 260); break;
+    case 'imp': if (it) { abans(); it.imp = !it.imp; desar(); render(); } break;
+    case 'plega': if (it) { it.obert = !it.obert; desar(); render(); } break;
+    case 'sub': if (it) {
+      abans(); const s = it.subs.find(x => x.id === b.dataset.sub); if (s) s.fet = !s.fet; desar(); render();
+      if (it.subs.every(x => x.fet)) toast('Totes les subtasques fetes', {accio:{text:'Completa-ho', fn:() => completar(it.id)}});
+      break; }
+    case 'mes': if (it?.comp) {
+      if (it.comp.n >= it.comp.de) { toast(`${it.comp.n}/${it.comp.de} · ja està complet`, {accio:{text:'Completa-ho', fn:() => completar(it.id)}}); break; }
+      abans(); it.comp.n++; desar(); render();
+      if (it.comp.n >= it.comp.de) toast(`${it.comp.n}/${it.comp.de} · complet`, {accio:{text:'Completa-ho', fn:() => completar(it.id)}});
+      else toast(`${it.comp.n} de ${it.comp.de}`, {desfer:true});
+      break; }
+    case 'desfer': $('#toast').classList.remove('vis'); desfer(); break;
+    case 'toast-accio': $('#toast').classList.remove('vis'); accioToast && accioToast(); break;
+    case 'hui-on': activarHui(true); break;
+    case 'hui-off': activarHui(false); break;
+    case 'restaura': restaurar(id); break;
+    case 'esborra': if (confirm('S\'esborrarà per sempre. Vols continuar?')) { abans(); S.fetes = S.fetes.filter(f => f.id !== id); desar(); render(); } break;
+    case 'grup-nou': { const n = prompt('Nom del grup nou'); if (n && n.trim()) { abans(); S.grups[vista.sec] = [...grupsDe(vista.sec), {id:'g' + uid(), nom:n.trim()}]; desar(); render(); obrirMenu(); } break; }
+    case 'grup-nom': { const g = grupsDe(vista.sec).find(x => x.id === b.dataset.g); const n = g && prompt('Nou nom del grup', g.nom); if (n && n.trim()) { abans(); g.nom = n.trim(); desar(); render(); obrirMenu(); } break; }
+    case 'grup-x': {
+      const gs = grupsDe(vista.sec); const g = gs.find(x => x.id === b.dataset.g); if (!g) break;
+      if (gs.length === 1) { alert('Ha de quedar almenys un grup.'); break; }
+      const resta = gs.filter(x => x !== g);
+      if (!confirm(`Eliminar el grup «${g.nom}»? El que hi haja dins passarà a «${resta[0].nom}».`)) break;
+      abans(); S.grups[vista.sec] = resta; S.items.forEach(i => { if (i.s === vista.sec && i.g === g.id) i.g = resta[0].id; }); desar(); render(); obrirMenu(); break; }
+    // Editor
+    case 'ed-cancel': tancarFull(); break;
+    case 'ed-desa': desaEditor(); break;
+    case 'ed-resp': { const p = b.dataset.p; ed.resp = ed.resp.includes(p) ? ed.resp.filter(x => x !== p) : [...ed.resp, p]; rEditor(); break; }
+    case 'ed-pers-afegir': afegirPersonaEditor(); break;
+    case 'ed-sub-fet': { const s = ed.subs.find(x => x.id === b.dataset.sub); if (s) s.fet = !s.fet; rEditor(); break; }
+    case 'ed-sub-x': ed.subs = ed.subs.filter(x => x.id !== b.dataset.sub); rEditor(); break;
+    case 'ed-sub-afegir': afegirSubEditor(); break;
+    case 'ed-comp-on': ed.comp = {n:0, de:5}; rEditor(); break;
+    case 'ed-comp-off': ed.comp = null; rEditor(); break;
+    case 'ed-comp-mes': ed.comp.n++; rEditor(); break;
+    case 'ed-comp-menys': ed.comp.n = Math.max(0, ed.comp.n - 1); rEditor(); break;
+    case 'ed-completar': { const i = ed.id; tancarFull(); completar(i); break; }
+    case 'ed-eliminar': { const i = ed.id; tancarFull(); completar(i, 'eliminat'); break; }
+    // Ajustos
+    case 'drive-connecta': connectar($('#in-url').value, $('#in-clau').value); break;
+    case 'drive-sync': baixar(true); break;
+    case 'drive-off': if (confirm('Vols desconnectar Google Drive? Les dades del mòbil no s\'esborren, però deixaran de guardar-se a Drive.')) { drive = {url:'', clau:'', ultima:0}; desarDrive(); syncEstat = 'off'; render(); } break;
+    case 'persona-nova': { const v = $('#in-pers').value.trim(); if (v && !S.persones.includes(v)) { abans(); S.persones.push(v); desar(); } render(); break; }
+    case 'persona-x': { const p = b.dataset.p; if (confirm(`Traure «${p}» de la llista? Les coses on ja apareix la mantindran.`)) { abans(); S.persones = S.persones.filter(x => x !== p); desar(); render(); } break; }
+    case 'exporta': exportar(); break;
+    case 'importa': $('#fitxer').click(); break;
+  }
+});
+function afegirSubEditor() { const inp = $('#ed-nsub'); const v = inp.value.trim(); if (!v) return; ed.subs.push({id:uid(), t:v, fet:false}); rEditor(); $('#ed-nsub').focus(); }
+function afegirPersonaEditor() { const inp = $('#ed-npers'); const v = inp.value.trim(); if (!v) return; if (!ed.resp.includes(v)) ed.resp.push(v); rEditor(); }
+
+capa.addEventListener('input', e => {
+  const t = e.target; if (!ed) return;
+  const f = t.dataset.f;
+  if (f && f !== 's') ed[f] = t.type === 'checkbox' ? t.checked : t.value;
+  if (t.dataset.subt) { const s = ed.subs.find(x => x.id === t.dataset.subt); if (s) s.t = t.value; }
+  if ('compde' in t.dataset && ed.comp) ed.comp.de = Math.max(1, parseInt(t.value) || 1);
+  if (t.tagName === 'TEXTAREA') autosize(t);
+  if (f === 't') $('#ed-err')?.classList.remove('vis');
+});
+capa.addEventListener('change', e => {
+  const t = e.target; if (!ed || t.dataset.f !== 's') return;
+  const nova = t.value, vella = ed.s;
+  ed.g = SECCIONS[nova].tipus === 'tasques' ? grupEquivalent(vella, ed.g, nova) : null;
+  if (nova === 'calendari' && !ed.data) ed.data = avui();
+  ed.s = nova; rEditor();
+});
+capa.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'ed-nsub') { e.preventDefault(); afegirSubEditor(); }
+  if (e.target.id === 'ed-npers') { e.preventDefault(); afegirPersonaEditor(); }
+});
+app.addEventListener('input', e => {
+  if (e.target.id === 'q') { vista.q = e.target.value; history.replaceState(copia(vista), ''); $('#res').innerHTML = rResultats(vista.q); }
+});
+app.addEventListener('change', e => {
+  if (e.target.id === 'sw-hui') activarHui(e.target.checked);
+  if (e.target.id === 'fitxer') importar(e.target.files[0]);
+});
+app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'in-pers') { e.preventDefault(); app.querySelector('[data-a="persona-nova"]').click(); } });
+
+function exportar() {
+  const nom = `les-meues-coses-${avui()}.json`;
+  const f = new File([JSON.stringify(S, null, 1)], nom, {type:'application/json'});
+  if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(() => {});
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+}
+async function importar(fitxer) {
+  if (!fitxer) return;
+  try {
+    const d = JSON.parse(await fitxer.text());
+    if (!d || !Array.isArray(d.items)) throw new Error();
+    if (!confirm('Això substituirà totes les dades del mòbil per les de la còpia. Vols continuar?')) return;
+    abans(); S = normalitzar(d); netejar(); desar(); render(); toast('Còpia restaurada', {desfer:true});
+  } catch (e) { alert('Eixe fitxer no és una còpia vàlida.'); }
+}
+
+/* ---------- Sincronització amb Google Drive ---------- */
+let drive = (() => { try { return JSON.parse(localStorage.getItem(LS_DRIVE)) || {url:'', clau:'', ultima:0}; } catch (e) { return {url:'', clau:'', ultima:0}; } })();
+let brut = localStorage.getItem(LS_BRUT) === '1';
+let syncEstat = drive.url ? (brut ? 'pendent' : 'ok') : 'off';
+let tPujada = null, pujant = false;
+function desarDrive() { localStorage.setItem(LS_DRIVE, JSON.stringify(drive)); }
+function botoSync() { return `<button class="bi" id="sync" data-a="ajustos" aria-label="Còpia a Google Drive">${I('cloud')}<span class="punt ${syncEstat}"></span></button>`; }
+function actualitzarSync() {
+  const p = document.querySelector('#sync .punt'); if (p) p.className = 'punt ' + syncEstat;
+  if (vista.pantalla === 'ajustos' && !(document.activeElement && document.activeElement.tagName === 'INPUT')) render();
+}
+function marcarBrut() {
+  brut = true; localStorage.setItem(LS_BRUT, '1');
+  if (!drive.url) return;
+  syncEstat = 'pendent'; actualitzarSync(); clearTimeout(tPujada); tPujada = setTimeout(pujar, 1500);
+}
+async function crida(cos) {
+  const r = await fetch(drive.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({...cos, k:drive.clau})});
+  if (!r.ok) throw new Error('Error ' + r.status);
+  const j = await r.json(); if (j.error) throw new Error(j.error); return j;
+}
+async function pujar() {
+  if (!drive.url || !brut) return;
+  if (pujant) { clearTimeout(tPujada); tPujada = setTimeout(pujar, 1500); return; }
+  pujant = true; syncEstat = 'sync'; actualitzarSync();
+  const enviat = S.updatedAt;
+  try {
+    await crida({accio:'escriure', dades:S});
+    if (S.updatedAt === enviat) { brut = false; localStorage.removeItem(LS_BRUT); }
+    drive.ultima = Date.now(); drive.error = ''; desarDrive();
+    syncEstat = brut ? 'pendent' : 'ok';
+    if (brut) { clearTimeout(tPujada); tPujada = setTimeout(pujar, 1500); }
+  } catch (e) { syncEstat = 'error'; drive.error = e.message || String(e); desarDrive(); }
+  pujant = false; actualitzarSync();
+}
+async function baixar(manual) {
+  if (!drive.url) return;
+  syncEstat = 'sync'; actualitzarSync();
+  try {
+    const j = await crida({accio:'llegir'}); const r = j.dades;
+    if (r && Array.isArray(r.items) && (r.updatedAt || 0) > (S.updatedAt || 0) && !brut) {
+      S = normalitzar(r); localStorage.setItem(LS, JSON.stringify(S)); netejar(); render();
+    }
+    drive.ultima = Date.now(); drive.error = ''; desarDrive();
+    syncEstat = brut ? 'pendent' : 'ok';
+    if (brut) pujar();
+    if (manual) toast('Sincronitzat');
+  } catch (e) { syncEstat = 'error'; drive.error = e.message || String(e); desarDrive(); if (manual) toast('No s\'ha pogut connectar amb Drive'); }
+  actualitzarSync();
+}
+async function connectar(url, clau) {
+  url = (url || '').trim(); clau = (clau || '').trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { alert('L\'enllaç ha de començar per https://script.google.com/'); return; }
+  if (!clau) { alert('Falta la clau.'); return; }
+  const anterior = drive; drive = {url, clau, ultima:0};
+  toast('Connectant…');
+  try {
+    const r = (await crida({accio:'llegir'})).dades;
+    const teLocal = S.items.length + S.fetes.length > 0 && S.updatedAt > 0;
+    const teRemot = r && Array.isArray(r.items) && r.items.length + (r.fetes || []).length > 0;
+    if (teRemot && (!teLocal || confirm('A Google Drive ja hi ha dades guardades.\n\nAccepta: carrega les de Drive en aquest mòbil.\nCancel·la: puja les del mòbil i substitueix les de Drive.'))) {
+      S = normalitzar(r); localStorage.setItem(LS, JSON.stringify(S)); brut = false; localStorage.removeItem(LS_BRUT); netejar();
+    } else { brut = true; localStorage.setItem(LS_BRUT, '1'); }
+    drive.ultima = Date.now(); desarDrive(); syncEstat = brut ? 'pendent' : 'ok';
+    render(); toast('Connectat amb Google Drive');
+    if (brut) pujar();
+  } catch (e) {
+    drive = anterior; render();
+    alert('No s\'ha pogut connectar: ' + (e.message || e) + '\n\nRevisa l\'enllaç i la clau.');
+  }
+}
+window.addEventListener('online', () => pujar());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { netejar(); render(); baixar(); }
+  else if (brut && drive.url && navigator.sendBeacon) {
+    try { navigator.sendBeacon(drive.url, new Blob([JSON.stringify({accio:'escriure', dades:S, k:drive.clau})], {type:'text/plain;charset=utf-8'})); } catch (e) {}
+  }
+});
+
+/* ---------- Inici ---------- */
+netejar();
+render();
+baixar();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
