@@ -32,9 +32,7 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .cap h1{flex:1;font-size:24px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
 .cap h1 .ico{color:var(--cf)}
 .data-avui{font-size:13px;color:var(--tx2)}
-.cap.ini{gap:0}
 .cap.ini h1{white-space:nowrap}
-.cap.ini .bi{width:37px}
 .bi{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 .bi:active{background:var(--vora)}
 .bi.petit{width:34px;height:34px}
@@ -417,7 +415,6 @@ function rInici() {
   let h = `<div class="cap ini"><div style="flex:1;min-width:0"><div class="data-avui">${DL[d.getDay()]}, ${d.getDate()} ${deMes(d.getMonth())}</div><h1>Les meues coses</h1></div>
     ${botoSync()}
     <button class="bi" data-a="horari" aria-label="Horari de la uni">${I('horari')}</button>
-    <button class="bi" data-a="cerca" aria-label="Cerca">${I('search')}</button>
     <button class="bi" data-a="ajustos" aria-label="Ajustos">${I('adjust')}</button></div>`;
   if (S.huiActiu) h += rHuiInici();
   const px = proximes(3);
