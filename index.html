@@ -26,6 +26,8 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .c-violet{--cb:#EEEDFE;--ct:#3C3489;--cf:#7F77DD}
 .c-magenta{--cb:#FBEAF0;--ct:#72243E;--cf:#D4537E}
 .c-blue{--cb:#E6F1FB;--ct:#0C447C;--cf:#378ADD}
+.c-green{--cb:#EAF3DE;--ct:#3B6D11;--cf:#639922}
+.c-yellow{--cb:#FBF1CC;--ct:#6B4E00;--cf:#C99A06}
 .cap{display:flex;align-items:center;gap:4px;min-height:48px;margin-bottom:8px}
 .cap h1{flex:1;font-size:24px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
 .cap h1 .ico{color:var(--cf)}
@@ -43,12 +45,45 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .dp{display:flex;gap:10px;font-size:14px;color:var(--tx2);padding:4px 0}
 .dp .dpd{min-width:52px;font-weight:600;color:var(--tx)}
 .targetes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tg{background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;min-height:106px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.tg.ample{grid-column:1/-1;min-height:96px}
-.tg .nom{font-weight:600;font-size:16px;margin-top:6px}
+.tg{background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;min-height:84px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.tg.ample{grid-column:1/-1}
+.tg .nom{font-weight:600;font-size:17px;margin-top:auto}
 .tg .n{font-size:30px;font-weight:700;line-height:1;margin-top:auto}
 .tg .sub{font-size:13px}
-.tg:active,.prox:active{filter:brightness(.97)}
+.tg:active,.prox:active,.hui-prev:active{filter:brightness(.97)}
+.hui-prev{display:flex;gap:12px;background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;margin-bottom:12px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.hp-cap{display:flex;flex-direction:column;align-items:flex-start;width:58px;flex:none;min-height:56px}
+.hp-cap .nom{font-weight:600;font-size:17px;margin-top:auto}
+.hp-llista{list-style:none;margin:0;padding:0 0 0 12px;border-left:1px solid rgba(12,68,124,.18);flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.3;justify-content:center}
+.hp-t,.hp-s{display:flex;align-items:baseline;gap:6px;min-width:0}
+.hp-t{color:var(--tx);font-weight:500}
+.hp-t.imp{font-weight:700}
+.hp-t .ico{color:var(--estrela);flex:none;align-self:center}
+.hp-s{color:var(--tx2);font-size:13.5px;padding-left:14px;position:relative}
+.hp-s::before{content:'';position:absolute;left:4px;top:.55em;width:4px;height:4px;border-radius:2px;background:currentColor}
+.hp-t span,.hp-s span{min-width:0;overflow-wrap:anywhere}
+.hp-t small,.hp-s small{margin-left:auto;font-size:12px;font-weight:500;color:var(--ct);flex:none}
+.hp-buit{color:var(--tx2);font-size:13.5px}
+.compra-cap{display:flex;align-items:center;gap:10px;width:100%;background:var(--cb);color:var(--ct);border-radius:14px;padding:12px 14px;font-weight:600;font-size:16px;margin:4px 0 8px}
+.compra-cap span{flex:1;text-align:left}
+.compra-cap b{font-size:13px;background:var(--sup);border-radius:10px;padding:1px 8px}
+.slot{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:46px}
+.slot-l{width:44px;flex:none;font-size:13px;color:var(--tx2);font-weight:500;align-self:center}
+.slot-in{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:11px 0;outline:none;color:var(--tx)}
+.slot-in::placeholder{color:var(--tx3)}
+.llista.menj>*,.llista.compra>*{border-top:.5px solid var(--vora)}
+.llista.menj>*:first-child,.llista.compra>*:first-child{border-top:0}
+.mes.dia-m{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0 0;padding:4px 4px;width:100%;color:var(--tx);text-align:left}
+.llista.menj .slot,.llista.compra .slot{min-height:38px}
+.llista.menj .slot-in,.llista.compra .slot-in{padding:6px 0}
+.llista.menj .it,.llista.compra .it{min-height:38px;padding-top:7px;padding-bottom:7px}
+.llista.menj .tx,.llista.compra .tx{font-size:15.5px}
+.compra-cap{padding:9px 14px;margin:0 0 6px}
+.llista.compra+.mes.dia-m{margin-top:10px}
+.dia-m>.ico{margin-left:auto;color:var(--tx2)}
+.dia-n{font-size:13px;font-weight:500;color:var(--tx2)}
+.dia-m+.llista{margin-top:0}
+.xip.avui-x{background:var(--ct);color:#fff;font-size:11px;font-weight:600}
 .enllac{display:flex;align-items:center;gap:6px;color:var(--tx2);font-size:14px;margin:22px auto 0;padding:8px 12px}
 .filtres{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
 .fx{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--sup);border:.5px solid var(--vora2);white-space:nowrap}
@@ -189,11 +224,15 @@ const DIES_HISTORIAL = 10;
 const SECCIONS = {
   hui:       {nom:'Hui',           color:'blue',    icona:'sun',       tipus:'tasques'},
   pendent:   {nom:'Pendent',       color:'orange',  icona:'bolt',      tipus:'tasques'},
-  carteia:   {nom:'Carteia',       color:'aqua',    icona:'users',     tipus:'llista'},
+  carteia:   {nom:'Carteia',       color:'green',   icona:'users',     tipus:'llista'},
   calendari: {nom:'Calendari',     color:'violet',  icona:'calendar',  tipus:'calendari'},
   llarg:     {nom:'Llarg termini', color:'magenta', icona:'hourglass', tipus:'llista'},
+  menjars:   {nom:'Menjars',       color:'yellow',  icona:'menjar',    tipus:'menjars'},
 };
-const ORDRE = ['hui','pendent','carteia','calendari','llarg'];
+const ORDRE = ['hui','pendent','carteia','calendari','llarg','menjars'];
+const DIES_M = [['dl','Dilluns',1],['dt','Dimarts',2],['dc','Dimecres',3],['dj','Dijous',4],['dv','Divendres',5],['ds','Dissabte',6],['dg','Diumenge',0]];
+const GRUPS_MENJARS = [{id:'compra', nom:'Llista de la compra'}, ...DIES_M.flatMap(([k, n]) => [{id:k + '-dinar', nom:n + ' · dinar'}, {id:k + '-sopar', nom:n + ' · sopar'}])];
+const actiu = k => k === 'hui' ? S.huiActiu : k === 'menjars' ? S.menjarsActiu : true;
 const LS = 'coses.dades', LS_DRIVE = 'coses.drive', LS_BRUT = 'coses.brut';
 const MESOS = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
 const MESOS_C = ['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'];
@@ -217,6 +256,8 @@ const ICONES = {
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2c2.1.7 3.5 2.8 3.5 5.8"/>',
   calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   hourglass:'<path d="M6.5 3h11M6.5 21h11M7.5 3v2.5c0 3 4.5 4 4.5 6.5s-4.5 3.5-4.5 6.5V21M16.5 3v2.5c0 3-4.5 4-4.5 6.5s4.5 3.5 4.5 6.5V21"/>',
+  menjar:'<path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18M17 21V3c-2 1.5-3.2 4-3.2 7.5H17"/>',
+  cart:'<circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
   trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
@@ -276,7 +317,7 @@ function compteLlarg(it) {
 
 /* ---------- Estat ---------- */
 function estatBuit() {
-  return {v:1, updatedAt:0, huiActiu:false, fixos:['Elena','Uni'],
+  return {v:1, updatedAt:0, huiActiu:false, menjarsActiu:false, fixos:['Elena','Uni'],
     grups:{pendent:[{id:'g-personal', nom:'Personal'}], hui:[]}, items:[], fetes:[]};
 }
 function normalitzar(s) {
@@ -318,7 +359,8 @@ function netejar() {
 }
 
 const itemsDe = s => S.items.filter(i => i.s === s);
-const grupsDe = s => S.grups[s] || [];
+const grupsDe = s => s === 'menjars' ? GRUPS_MENJARS : (S.grups[s] || []);
+const ambGrups = s => ['tasques', 'menjars'].includes(SECCIONS[s]?.tipus);
 const ordenar = its => [...its].sort((a,b) => (a.ordre ?? a.creat ?? 0) - (b.ordre ?? b.creat ?? 0));
 const ordenarCal = its => [...its].sort((a,b) => (a.data||'').localeCompare(b.data||'') || (a.hora||'').localeCompare(b.hora||'') || (a.creat||0)-(b.creat||0));
 function proximes(n) { const h = avui(); return ordenarCal(itemsDe('calendari').filter(i => i.data && (i.fi || i.data) >= h)).slice(0, n); }
@@ -354,6 +396,7 @@ function render() {
   const p = vista.pantalla;
   if (p === 'seccio' && !SECCIONS[vista.sec]) vista = {pantalla:'inici'};
   if (vista.sec === 'hui' && !S.huiActiu && p !== 'fetes') vista = {pantalla:'inici'};
+  if (vista.sec === 'menjars' && !S.menjarsActiu) vista = {pantalla:'inici'};
   app.className = vista.sec && p !== 'inici' ? 'c-' + SECCIONS[vista.sec].color : '';
   app.innerHTML = p === 'seccio' ? rSeccio() : p === 'fetes' ? rFetes() : p === 'cerca' ? rCerca() : p === 'ajustos' ? rAjustos() : rInici();
 }
@@ -365,19 +408,33 @@ function rInici() {
     ${botoSync()}
     <button class="bi" data-a="cerca" aria-label="Cerca">${I('search')}</button>
     <button class="bi" data-a="ajustos" aria-label="Ajustos">${I('adjust')}</button></div>`;
+  if (S.huiActiu) h += rHuiInici();
   const px = proximes(3);
   if (px.length) {
     const p = px[0];
     h += `<button class="prox c-violet" data-a="obrir" data-id="${p.id}"><span class="petit">Pròxima data · ${compteLlarg(p)}</span><span class="gran">${esc(p.t)}</span><span class="petit">${dataText(p)}</span></button>`;
     h += `<div class="despres">${px.slice(1).map(q => { const qd = parseD(q.data); return `<button class="dp" data-a="obrir" data-id="${q.id}"><span class="dpd">${qd.getDate()} ${MESOS_C[qd.getMonth()]}</span><span>${esc(q.t)}</span></button>`; }).join('')}</div>`;
   }
-  h += `<div class="targetes">${S.huiActiu ? rTargeta('hui', true) : ''}${['pendent','carteia','calendari','llarg'].map(k => rTargeta(k)).join('')}</div>`;
+  h += `<div class="targetes">${['pendent','carteia','calendari','llarg'].map(k => rTargeta(k)).join('')}${S.menjarsActiu ? rTargeta('menjars', true) : ''}</div>`;
   if (!S.huiActiu) h += `<button class="enllac" data-a="hui-on">${I('sun')} Activa la carpeta Hui</button>`;
+  if (!S.menjarsActiu) h += `<button class="enllac" data-a="menjars-on" style="margin-top:0">${I('menjar')} Activa la carpeta Menjars</button>`;
   return h;
 }
+function rHuiInici() {
+  const gs = grupsDe('hui'), tots = itemsDe('hui');
+  const its = [...gs.flatMap(g => ordenar(tots.filter(i => i.g === g.id))), ...ordenar(tots.filter(i => !gs.some(g => g.id === i.g)))];
+  const comp = c => c ? `<small>${c.n}/${c.de}</small>` : '';
+  const linies = its.flatMap(it => [
+    `<li class="hp-t${it.imp ? ' imp' : ''}">${it.imp ? I('star','mini ple') : ''}<span>${esc(it.t)}</span>${comp(it.comp)}</li>`,
+    ...(it.subs || []).map(s => `<li class="hp-s"><span>${esc(s.t)}</span>${comp(s.comp)}</li>`)]);
+  const MAX = 14, resta = linies.length - MAX;
+  return `<div class="hui-prev c-blue" role="button" tabindex="0" data-a="sec" data-s="hui">
+    <div class="hp-cap">${I('sun')}<span class="nom">Hui</span></div>
+    <ul class="hp-llista">${linies.slice(0, MAX).join('') || '<li class="hp-buit">Res per a hui. Entra per a afegir-hi coses.</li>'}${resta > 0 ? `<li class="hp-buit">i ${resta} més…</li>` : ''}</ul></div>`;
+}
 function rTargeta(k, ample) {
-  const sc = SECCIONS[k], its = itemsDe(k);
-  return `<button class="tg c-${sc.color}${ample ? ' ample' : ''}" data-a="sec" data-s="${k}">${I(sc.icona)}<span class="nom">${sc.nom}</span><span class="n">${its.length}</span></button>`;
+  const sc = SECCIONS[k];
+  return `<button class="tg c-${sc.color}${ample ? ' ample' : ''}" data-a="sec" data-s="${k}">${I(sc.icona)}<span class="nom">${sc.nom}</span></button>`;
 }
 
 /* ---------- Secció ---------- */
@@ -394,6 +451,12 @@ function rSeccio() {
     <button class="bi" data-a="fetes" aria-label="Completades">${I('history')}</button>
     <button class="bi" data-a="menu" aria-label="Més opcions">${I('dots')}</button></div>`;
   if (tasques || pers.length) h += `<div class="filtres">${tasques ? `<button class="fx${vista.imp ? ' on' : ''}" data-a="nomes-imp">${I('star','mini ple')} Destacades</button>` : ''}${pers.map(p => `<button class="fx${vista.filtre === p ? ' on' : ''}" data-a="filtre" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>`;
+  if (id === 'menjars') {
+    h += rMenjars();
+    h += `<p class="pista-sw">Toca un dinar o un sopar buit per a escriure'l. Llisca cap a l'esquerra per a marcar-lo com a fet.</p>`;
+    h += `<button class="enllac" data-a="fetes">${I('history')} Completades dels últims ${DIES_HISTORIAL} dies</button>`;
+    return h;
+  }
   if (cal && calMode === 'mes') h += rMesGrid(its);
   else if (tasques) h += rTasques(id, its);
   else if (!its.length) h += `<div class="buit">No hi ha res pendent ací. Toca + per afegir-hi alguna cosa.</div>`;
@@ -404,6 +467,48 @@ function rSeccio() {
   h += `<button class="fab" data-a="nou" aria-label="Afegeix">${I('plus')}</button>`;
   return h;
 }
+let compraPlegada = localStorage.getItem('coses.compra') === 'plegada';
+let diesPlegats = new Set((() => { try { return JSON.parse(localStorage.getItem('coses.diesPlegats')) || []; } catch (e) { return []; } })());
+function rMenjars() {
+  const tots = itemsDe('menjars'), del = g => ordenar(tots.filter(i => i.g === g));
+  const fila = (it, lb) => `<div class="sw-wrap" data-sw="item" data-id="${it.id}"><div class="sw-fons">${I('check')} Fet</div><div class="it mov">${lb !== undefined ? `<span class="slot-l">${lb}</span>` : ''}<div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}${xipsTitol(it)}</div>${rSota(it)}</div><div class="dreta">${botoSubs(it)}${botoComp(it.comp, `data-a="mes" data-id="${it.id}"`)}</div></div></div>${rSubs(it)}`;
+  // Llista de la compra
+  const compra = del('compra');
+  let h = `<button class="compra-cap" data-a="compra-plega" aria-expanded="${!compraPlegada}">${I('cart')}<span>Llista de la compra</span>${compra.length ? `<b>${compra.length}</b>` : ''}${I(compraPlegada ? 'down' : 'up', 'mini')}</button>`;
+  if (!compraPlegada) h += `<div class="llista compra">${compra.map(it => fila(it)).join('')}<div class="slot"><input class="slot-in" id="compra-in" data-g="compra" placeholder="Afegeix a la llista…" enterkeyhint="done" autocomplete="off"></div></div>`;
+  // Dies de la setmana
+  const hui = new Date().getDay();
+  for (const [k, nom, dw] of DIES_M) {
+    const plegat = diesPlegats.has(k), n = tots.filter(i => i.g.startsWith(k + '-')).length;
+    h += `<button class="mes dia-m" data-a="dia-plega" data-k="${k}" aria-expanded="${!plegat}"><span>${nom}</span>${dw === hui ? '<span class="xip avui-x">Hui</span>' : ''}${plegat && n ? `<span class="dia-n">${n} ${n === 1 ? 'menjar' : 'menjars'}</span>` : ''}${I(plegat ? 'down' : 'up', 'mini')}</button>`;
+    if (plegat) continue;
+    h += `<div class="llista menj">`;
+    for (const [m, lb] of [['dinar', 'Dinar'], ['sopar', 'Sopar']]) {
+      const g = `${k}-${m}`, its = del(g);
+      h += its.length ? its.map((it, i) => fila(it, i ? '' : lb)).join('')
+                      : `<div class="slot"><span class="slot-l">${lb}</span><input class="slot-in" data-g="${g}" placeholder="—" enterkeyhint="done" autocomplete="off" aria-label="${nom}, ${lb.toLowerCase()}"></div>`;
+    }
+    h += `</div>`;
+  }
+  return h;
+}
+function afegirMenjar(el) {
+  const t = el.value.trim(); if (!t) return; el.value = '';
+  abans(); S.items.push({id:uid(), s:'menjars', g:el.dataset.g, t, nota:'', imp:false, data:'', fi:'', hora:'', resp:[], subs:[], comp:null, creat:Date.now()});
+  desar(); render();
+}
+app.addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Enter' || !t.classList || !t.classList.contains('slot-in')) return;
+  e.preventDefault();
+  afegirMenjar(t);
+  if (t.id === 'compra-in') $('#compra-in')?.focus();
+});
+app.addEventListener('focusout', e => {
+  const t = e.target; if (!t.classList || !t.classList.contains('slot-in') || !t.value.trim()) return;
+  const seg = e.relatedTarget && e.relatedTarget.classList && e.relatedTarget.classList.contains('slot-in') ? e.relatedTarget.dataset.g : null;
+  afegirMenjar(t);
+  if (seg) app.querySelector(`.slot-in[data-g="${seg}"]`)?.focus();
+});
 function rTasques(id, its) {
   const gs = grupsDe(id), filtrat = vista.imp || vista.filtre; let h = '';
   for (const g of gs) {
@@ -435,7 +540,7 @@ function rSubs(it) {
 function rItem(it) {
   if (it.s === 'calendari') return rEsdev(it);
   const tasques = SECCIONS[it.s].tipus === 'tasques';
-  const aHui = it.s !== 'hui';
+  const aHui = it.s !== 'hui' && it.s !== 'menjars';
   return `<div class="sw-wrap" data-sw="item" data-id="${it.id}"${aHui ? ' data-hui="1"' : ''}>${aHui ? `<div class="sw-fons hui">${I('sun')} A Hui</div>` : ''}<div class="sw-fons">${I('check')} Fet</div><div class="it mov${it.imp ? ' imp' : ''}">
     <div class="cos" data-a="obrir" data-id="${it.id}"><div class="tx">${esc(it.t)}${xipsTitol(it)}</div>${rSota(it)}</div>
     <div class="dreta">${botoSubs(it)}${botoComp(it.comp, `data-a="mes" data-id="${it.id}"`)}${tasques ? `<button class="est${it.imp ? ' on' : ''}" data-a="imp" data-id="${it.id}" aria-label="Destacada">${I('star', it.imp ? 'ple' : '')}</button>` : ''}</div></div></div>${rSubs(it)}`;
@@ -489,7 +594,7 @@ function rFetes() {
     const n = Math.floor((Date.now() - f.completatEl) / 864e5), queden = Math.max(1, DIES_HISTORIAL - n);
     const quan = n <= 0 ? 'hui' : n === 1 ? 'ahir' : `fa ${n} dies`;
     const com = f.motiu === 'eliminat' ? `Eliminat ${quan}` : f.motiu === 'passat' ? 'Data passada' : `Fet ${quan}`;
-    return `<div class="it fet-r"><div class="cos"><div class="tx">${esc(f.t)}</div>${f.sub ? `<div class="de-pare">Subtasca de «${esc(f.pareT || '')}»</div>` : ''}<div class="meta"><span class="xip">${com}</span>${f.s === 'calendari' && f.data ? `<span class="xip">${dataText(f)}</span>` : ''}<span class="xip">S'esborra en ${queden} ${queden === 1 ? 'dia' : 'dies'}</span></div></div>
+    return `<div class="it fet-r"><div class="cos"><div class="tx">${esc(f.t)}</div>${f.sub ? `<div class="de-pare">Subtasca de «${esc(f.pareT || '')}»</div>` : f.s === 'menjars' && f.g ? `<div class="de-pare">${esc(GRUPS_MENJARS.find(x => x.id === f.g)?.nom || '')}</div>` : ''}<div class="meta"><span class="xip">${com}</span>${f.s === 'calendari' && f.data ? `<span class="xip">${dataText(f)}</span>` : ''}<span class="xip">S'esborra en ${queden} ${queden === 1 ? 'dia' : 'dies'}</span></div></div>
       <button class="bi petit" data-a="restaura" data-id="${f.id}" aria-label="Restaura">${I('undo')}</button>
       <button class="bi petit" data-a="esborra" data-id="${f.id}" aria-label="Esborra per sempre">${I('trash')}</button></div>`;
   }).join('')}</div>`;
@@ -508,7 +613,7 @@ function rResultats(q) {
   if (!q) return '<p class="pista">Escriu una paraula per a buscar-la a totes les seccions, també dins de les subtasques i les notes.</p>';
   let h = '', total = 0;
   for (const k of ORDRE) {
-    if (k === 'hui' && !S.huiActiu) continue;
+    if (!actiu(k)) continue;
     const r = itemsDe(k).filter(i => textDe(i).includes(q)); if (!r.length) continue; total += r.length;
     const sc = SECCIONS[k];
     h += `<div class="seccio-r c-${sc.color}">${I(sc.icona)}${sc.nom}</div><div class="llista c-${sc.color}">${(k === 'calendari' ? ordenarCal(r) : ordenar(r)).map(rItem).join('')}</div>`;
@@ -524,6 +629,8 @@ function rAjustos() {
   let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>Ajustos</h1></div>`;
   h += `<div class="etq">Carpeta Hui</div><div class="camp"><label class="fila"><span class="lb">Mostra la carpeta Hui</span><input type="checkbox" class="sw" id="sw-hui" ${S.huiActiu ? 'checked' : ''}></label></div>
     <p class="desc">Una carpeta com Pendent per a organitzar un dia concret. Quan la desactives, pots tornar el que quede a Pendent.</p>`;
+  h += `<div class="etq">Carpeta Menjars</div><div class="camp"><label class="fila"><span class="lb">Mostra la carpeta Menjars</span><input type="checkbox" class="sw" id="sw-menjars" ${S.menjarsActiu ? 'checked' : ''}></label></div>
+    <p class="desc">Els dinars i sopars de la setmana i la llista de la compra. Si la desactives, el que hi hages apuntat es guarda per a quan la tornes a activar.</p>`;
   h += `<div class="etq">Responsables fixos</div><div class="camp">${S.fixos.length ? `<div class="persones">${S.fixos.map(p => { const [b,t] = colorPersona(p); return `<button class="pp" style="background:${b};color:${t}" data-a="fix-x" data-p="${esc(p)}" aria-label="Lleva ${esc(p)}">${esc(p)} ${I('x','mini')}</button>`; }).join('')}</div>` : ''}
     <div class="fila"><input class="ampli" id="in-fix" placeholder="Afegeix un nom fix" enterkeyhint="done" autocomplete="off"><button class="bi petit" data-a="fix-nou" aria-label="Afegeix">${I('plus')}</button></div></div>
     <p class="desc">Són els noms que sempre et surten per a triar. Qualsevol altre nom el pots escriure a la cosa i només es veurà allí.</p>`;
@@ -563,7 +670,7 @@ function obrirEditor(item, def = {}) {
   if (item) ed = copia(item);
   else {
     const s = def.s || 'pendent';
-    ed = {id:null, s, g: SECCIONS[s].tipus === 'tasques' ? (def.g || grupsDe(s)[0]?.id || null) : null, t:'', nota:'', imp:false,
+    ed = {id:null, s, g: ambGrups(s) ? (def.g || grupsDe(s)[0]?.id || null) : null, t:'', nota:'', imp:false,
           data: s === 'calendari' ? (def.data || avui()) : '', fi:'', hora:'', resp:[], subs:[], comp:null};
     ed._nou = true;
   }
@@ -583,7 +690,7 @@ function rEditor() {
   if (sc.tipus === 'tasques') h += `<div class="camp"><label class="fila"><span class="lb" style="display:flex;align-items:center;gap:8px;color:var(--estrela)">${I('star','ple')}<span style="color:var(--tx)">Important</span></span><input type="checkbox" class="sw" data-f="imp" ${ed.imp ? 'checked' : ''}></label></div>`;
   h += `<div class="camp"><textarea data-f="nota" rows="1" placeholder="Nota (opcional)">${esc(ed.nota)}</textarea></div>`;
   // Dia límit
-  if (sc.tipus !== 'calendari') h += `<div class="etq">Dia</div><div class="camp"><label class="fila"><span class="lb">Fer-ho abans del</span><input type="date" data-f="limit" value="${esc(ed.limit || '')}"></label>${ed.limit ? `<button class="fila perill-t" data-a="ed-limit-off">${I('x')} Sense dia</button>` : ''}</div>`;
+  if (sc.tipus !== 'calendari' && sc.tipus !== 'menjars') h += `<div class="etq">Dia</div><div class="camp"><label class="fila"><span class="lb">Fer-ho abans del</span><input type="date" data-f="limit" value="${esc(ed.limit || '')}"></label>${ed.limit ? `<button class="fila perill-t" data-a="ed-limit-off">${I('x')} Sense dia</button>` : ''}</div>`;
   // Responsables
   const totes = [...new Set([...S.fixos, ...ed.resp])];
   h += `<div class="etq">Responsable</div><div class="camp">${totes.length ? `<div class="persones">${totes.map(p => { const [b,t] = colorPersona(p); const on = ed.resp.includes(p); return `<button class="pp${on ? '' : ' off'}" style="background:${b};color:${t}" data-a="ed-resp" data-p="${esc(p)}">${on ? I('check','mini') : ''}${esc(p)}</button>`; }).join('')}</div>` : ''}
@@ -597,8 +704,12 @@ function rEditor() {
       <button class="fila perill-t" data-a="ed-comp-off">${I('x')} Treu el comptador</button></div>`;
   else h += `<button class="fila" data-a="ed-comp-on">${I('plus')} Afegeix un comptador (per exemple, 5 exercicis)</button></div>`;
   // Moure
-  h += `<div class="etq">On va</div><div class="camp"><label class="fila"><span class="lb">Secció</span><select data-f="s">${ORDRE.filter(k => k !== 'hui' || S.huiActiu || ed.s === 'hui').map(k => `<option value="${k}"${k === ed.s ? ' selected' : ''}>${SECCIONS[k].nom}</option>`).join('')}</select></label>`;
-  if (sc.tipus === 'tasques') h += `<label class="fila"><span class="lb">Grup</span><select data-f="g">${grupsDe(ed.s).map(g => `<option value="${g.id}"${g.id === ed.g ? ' selected' : ''}>${esc(g.nom)}</option>`).join('')}</select></label>`;
+  h += `<div class="etq">On va</div><div class="camp"><label class="fila"><span class="lb">Secció</span><select data-f="s">${ORDRE.filter(k => actiu(k) || ed.s === k).map(k => `<option value="${k}"${k === ed.s ? ' selected' : ''}>${SECCIONS[k].nom}</option>`).join('')}</select></label>`;
+  if (sc.tipus === 'menjars') {
+    const [dk, ap] = ed.g && ed.g !== 'compra' ? ed.g.split('-') : ['compra', ''];
+    h += `<label class="fila"><span class="lb">Dia</span><select data-mg="dia"><option value="compra"${dk === 'compra' ? ' selected' : ''}>Llista de la compra</option>${DIES_M.map(([k, n]) => `<option value="${k}"${k === dk ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+    if (dk !== 'compra') h += `<label class="fila"><span class="lb">Àpat</span><select data-mg="apat">${[['dinar','Dinar'],['sopar','Sopar']].map(([v, n]) => `<option value="${v}"${v === ap ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  } else if (ambGrups(ed.s)) h += `<label class="fila"><span class="lb">Grup</span><select data-f="g">${grupsDe(ed.s).map(g => `<option value="${g.id}"${g.id === ed.g ? ' selected' : ''}>${esc(g.nom)}</option>`).join('')}</select></label>`;
   h += `</div><button class="boto pri" data-a="ed-desa" style="margin-top:14px">Desa</button>`;
   if (!ed._nou) h += `<div class="accions"><button class="boto sec" data-a="ed-completar">${I('check')} Fet</button><button class="boto sec perill" data-a="ed-eliminar">${I('trash')} Elimina</button></div>`;
   mostrarFull(h);
@@ -618,7 +729,8 @@ function desaEditor() {
   else { it.data = ''; it.fi = ''; it.hora = ''; }
   if (it.s === 'calendari' || !it.limit) delete it.limit;
   const subsFetes = it.subs.filter(s => s.fet); it.subs = it.subs.filter(s => !s.fet);
-  if (SECCIONS[it.s].tipus !== 'tasques') { it.g = null; it.imp = false; }
+  if (SECCIONS[it.s].tipus !== 'tasques') it.imp = false;
+  if (!ambGrups(it.s)) it.g = null;
   let msg = 'Desat';
   if (ed._nou) { it.id = uid(); it.creat = Date.now(); S.items.push(it); msg = 'Afegit a ' + SECCIONS[it.s].nom; }
   else {
@@ -636,6 +748,7 @@ function obrirMenu() {
     <button class="fila" data-a="fetes">${I('history')} Veure les completades</button>`;
   if (sc.tipus === 'tasques') h += `<button class="fila" data-a="grup-nou">${I('plus')} Nou grup</button>`;
   if (id === 'hui') h += `<button class="fila perill-t" data-a="hui-off">${I('sun')} Desactiva la carpeta Hui</button>`;
+  if (id === 'menjars') h += `<button class="fila perill-t" data-a="menjars-off">${I('menjar')} Desactiva la carpeta Menjars</button>`;
   h += `</div>`;
   if (sc.tipus === 'tasques') h += `<div class="etq">Grups</div><div class="camp">${grupsDe(id).map(g => `<div class="fila"><span class="lb">${esc(g.nom)}</span><button class="bi petit" data-a="grup-nom" data-g="${g.id}" aria-label="Canvia el nom">${I('edit')}</button><button class="bi petit" data-a="grup-x" data-g="${g.id}" aria-label="Elimina el grup">${I('trash')}</button></div>`).join('')}</div>`;
   h += `<button class="boto sec" data-a="tanca" style="margin-top:8px">Tanca</button>`;
@@ -660,15 +773,20 @@ function restaurar(id) {
     const pare = S.items.find(x => x.id === f.pare);
     if (pare) { pare.subs = [...(pare.subs || []), s]; pare.obert = true; desar(); render(); toast(`Restaurada dins de «${pare.t}»`, {desfer:true}); return; }
     let sec = f.s; if (!SECCIONS[sec] || (sec === 'hui' && !S.huiActiu)) sec = 'pendent';
-    const g = SECCIONS[sec].tipus === 'tasques' ? (grupsDe(sec).some(x => x.id === f.g) ? f.g : grupsDe(sec)[0]?.id || null) : null;
+    const g = ambGrups(sec) ? (grupsDe(sec).some(x => x.id === f.g) ? f.g : grupsDe(sec)[0]?.id || null) : null;
     S.items.push({id:s.id, s:sec, g, t:s.t, nota:'', imp:false, data: sec === 'calendari' ? avui() : '', fi:'', hora:'', resp:[], subs:[], comp:s.comp || null, creat:Date.now()});
     desar(); render(); toast('Restaurat a ' + SECCIONS[sec].nom, {desfer:true}); return;
   }
   const motiu = f.motiu; delete f.completatEl; delete f.motiu;
   if (f.s === 'hui' && !S.huiActiu) { f.g = grupEquivalent('hui', f.g, 'pendent'); f.s = 'pendent'; }
-  if (SECCIONS[f.s].tipus === 'tasques' && !grupsDe(f.s).some(g => g.id === f.g)) f.g = grupsDe(f.s)[0]?.id || null;
+  if (ambGrups(f.s) && !grupsDe(f.s).some(g => g.id === f.g)) f.g = grupsDe(f.s)[0]?.id || null;
   if (motiu === 'passat') f.noAuto = true;
   S.items.push(f); desar(); render(); toast('Restaurat a ' + SECCIONS[f.s].nom, {desfer:true});
+}
+function activarMenjars(on) {
+  abans(); S.menjarsActiu = on; desar(); tancarFull();
+  if (!on && vista.sec === 'menjars') { vista = {pantalla:'inici'}; history.replaceState(copia(vista), ''); }
+  render(); toast(on ? 'Carpeta Menjars activada' : 'Carpeta Menjars amagada', {desfer:true});
 }
 function activarHui(on) {
   abans();
@@ -744,6 +862,10 @@ document.addEventListener('click', e => {
     case 'desfer': $('#toast').classList.remove('vis'); desfer(); break;
     case 'toast-accio': $('#toast').classList.remove('vis'); accioToast && accioToast(); break;
     case 'hui-on': activarHui(true); break;
+    case 'menjars-on': activarMenjars(true); break;
+    case 'menjars-off': activarMenjars(false); break;
+    case 'dia-plega': { const k = b.dataset.k; diesPlegats.has(k) ? diesPlegats.delete(k) : diesPlegats.add(k); localStorage.setItem('coses.diesPlegats', JSON.stringify([...diesPlegats])); render(); break; }
+    case 'compra-plega': compraPlegada = !compraPlegada; localStorage.setItem('coses.compra', compraPlegada ? 'plegada' : ''); render(); if (!compraPlegada) $('#compra-in')?.focus(); break;
     case 'hui-off': activarHui(false); break;
     case 'restaura': restaurar(id); break;
     case 'esborra': if (confirm('S\'esborrarà per sempre. Vols continuar?')) { abans(); S.fetes = S.fetes.filter(f => f.id !== id); desar(); render(); } break;
@@ -779,7 +901,7 @@ document.addEventListener('click', e => {
 /* ---------- Lliscar cap a l'esquerra per a completar ---------- */
 let ll = null, ultimLliscament = 0;
 const llindar = w => Math.min(110, w.offsetWidth * 0.3);
-const potArrossegar = () => vista.pantalla === 'seccio' && vista.sec !== 'calendari' && !vista.imp && !vista.filtre;
+const potArrossegar = () => vista.pantalla === 'seccio' && vista.sec !== 'calendari' && vista.sec !== 'menjars' && !vista.imp && !vista.filtre;
 app.addEventListener('pointerdown', e => {
   const w = e.target.closest('.sw-wrap[data-sw]');
   if (!w || ar || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -902,9 +1024,15 @@ capa.addEventListener('input', e => {
 capa.addEventListener('change', e => {
   const t = e.target; if (!ed) return;
   if (t.dataset.f === 'limit') { ed.limit = t.value; rEditor(); return; }
+  if (t.dataset.mg) {
+    const ap = ed.g && ed.g !== 'compra' ? ed.g.split('-')[1] : 'dinar';
+    if (t.dataset.mg === 'dia') ed.g = t.value === 'compra' ? 'compra' : `${t.value}-${ap}`;
+    else ed.g = `${ed.g.split('-')[0]}-${t.value}`;
+    rEditor(); return;
+  }
   if (t.dataset.f !== 's') return;
   const nova = t.value, vella = ed.s;
-  ed.g = SECCIONS[nova].tipus === 'tasques' ? grupEquivalent(vella, ed.g, nova) : null;
+  ed.g = ambGrups(nova) ? grupEquivalent(vella, ed.g, nova) : null;
   if (nova === 'calendari' && !ed.data) ed.data = avui();
   ed.s = nova; rEditor();
 });
@@ -918,6 +1046,7 @@ app.addEventListener('input', e => {
 });
 app.addEventListener('change', e => {
   if (e.target.id === 'sw-hui') activarHui(e.target.checked);
+  if (e.target.id === 'sw-menjars') activarMenjars(e.target.checked);
   if (e.target.id === 'fitxer') importar(e.target.files[0]);
 });
 
