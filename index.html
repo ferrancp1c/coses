@@ -1161,7 +1161,8 @@ let baixantHorari = false, horariUrls = null, horariZoom = false;
 function desarHorari() { localStorage.setItem(LS_HORARI, JSON.stringify(horari)); }
 async function baixarHorari(forcat) {
   if (!drive.url || baixantHorari || !('caches' in window)) return false;
-  if (!forcat && horari.n && Date.now() - (horari.comprovat || 0) < 6 * 3600e3) return true;
+  // Comprova si l'horari ha canviat cada vegada que s'obri l'app (com a molt un cop per minut).
+  if (!forcat && horari.n && Date.now() - (horari.comprovat || 0) < 60e3) return true;
   baixantHorari = true;
   try {
     const j = await crida({accio:'horari', versio: horari.n ? horari.versio : ''});
