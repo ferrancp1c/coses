@@ -8,7 +8,8 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSIO).map(k => caches.delete(k)))));
+  // L'horari es guarda a part ('coses-horari') i no s'esborra en actualitzar l'app.
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSIO && k !== 'coses-horari').map(k => caches.delete(k)))));
   self.clients.claim();
 });
 

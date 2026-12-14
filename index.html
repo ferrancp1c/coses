@@ -47,6 +47,14 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .targetes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tg{background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;min-height:84px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .tg.ample{grid-column:1/-1}
+.horari-b{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:13px 16px;border-radius:16px;background:var(--sup);color:var(--tx);text-decoration:none;font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.horari-b span{flex:1}
+.horari-b svg:first-child{color:#185FA5}
+.horari-b svg:last-child{width:17px;height:17px;opacity:.45}
+.horari-b:active{transform:scale(.98)}
+.hor{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+.hor img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;margin:0 0 12px;min-height:60px}
+.hor.zoom img{width:230%;max-width:none}
 .tg .nom{font-weight:600;font-size:17px;margin-top:auto}
 .tg .n{font-size:30px;font-weight:700;line-height:1;margin-top:auto}
 .tg .sub{font-size:13px}
@@ -257,6 +265,10 @@ const ICONES = {
   calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   hourglass:'<path d="M6.5 3h11M6.5 21h11M7.5 3v2.5c0 3 4.5 4 4.5 6.5s-4.5 3.5-4.5 6.5V21M16.5 3v2.5c0 3-4.5 4-4.5 6.5s4.5 3.5 4.5 6.5V21"/>',
   menjar:'<path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18M17 21V3c-2 1.5-3.2 4-3.2 7.5H17"/>',
+  horari:'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>',
+  chev:'<path d="M9 5l7 7-7 7"/>',
+  zin:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/>',
+  zout:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>',
   cart:'<circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
   trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
@@ -398,7 +410,8 @@ function render() {
   if (vista.sec === 'hui' && !S.huiActiu && p !== 'fetes') vista = {pantalla:'inici'};
   if (vista.sec === 'menjars' && !S.menjarsActiu) vista = {pantalla:'inici'};
   app.className = vista.sec && p !== 'inici' ? 'c-' + SECCIONS[vista.sec].color : '';
-  app.innerHTML = p === 'seccio' ? rSeccio() : p === 'fetes' ? rFetes() : p === 'cerca' ? rCerca() : p === 'ajustos' ? rAjustos() : rInici();
+  app.innerHTML = p === 'seccio' ? rSeccio() : p === 'fetes' ? rFetes() : p === 'cerca' ? rCerca() : p === 'ajustos' ? rAjustos() : p === 'horari' ? rHorari() : rInici();
+  if (p === 'horari') omplirHorari();
 }
 
 /* ---------- Inici ---------- */
@@ -416,6 +429,7 @@ function rInici() {
     h += `<div class="despres">${px.slice(1).map(q => { const qd = parseD(q.data); return `<button class="dp" data-a="obrir" data-id="${q.id}"><span class="dpd">${qd.getDate()} ${MESOS_C[qd.getMonth()]}</span><span>${esc(q.t)}</span></button>`; }).join('')}</div>`;
   }
   h += `<div class="targetes">${['pendent','carteia','calendari','llarg'].map(k => rTargeta(k)).join('')}${S.menjarsActiu ? rTargeta('menjars', true) : ''}</div>`;
+  h += `<button class="horari-b" data-a="horari">${I('horari')}<span>Horari de la uni</span>${I('chev')}</button>`;
   if (!S.huiActiu) h += `<button class="enllac" data-a="hui-on">${I('sun')} Activa la carpeta Hui</button>`;
   if (!S.menjarsActiu) h += `<button class="enllac" data-a="menjars-on" style="margin-top:0">${I('menjar')} Activa la carpeta Menjars</button>`;
   return h;
@@ -823,6 +837,14 @@ document.addEventListener('click', e => {
     case 'enrere': history.length > 1 ? history.back() : anar('inici'); break;
     case 'cerca': anar('cerca', {q:''}); setTimeout(() => $('#q')?.focus(), 0); $('#q')?.focus(); break;
     case 'ajustos': anar('ajustos'); break;
+    case 'horari': anar('horari'); break;
+    case 'horari-zoom': horariZoom = !horariZoom; render(); break;
+    case 'horari-baixa':
+      if (!drive.url) { toast('Primer connecta l\'app amb Google Drive (Ajustos)'); break; }
+      if (!navigator.onLine) { toast('Cal connexió per a descarregar-lo la primera vegada'); break; }
+      toast('Descarregant l\'horari…');
+      baixarHorari(true).then(ok => { if (!ok) toast('No s\'ha pogut descarregar l\'horari'); else if (!horari.n) toast('No hi ha cap horari al Drive'); if (vista.pantalla === 'horari') render(); });
+      break;
     case 'fetes': tancarFull(); anar('fetes', {sec:vista.sec}); break;
     case 'veure-fetes': anar('fetes', {sec:b.dataset.s}); break;
     case 'menu': obrirMenu(); break;
@@ -865,7 +887,7 @@ document.addEventListener('click', e => {
     case 'menjars-on': activarMenjars(true); break;
     case 'menjars-off': activarMenjars(false); break;
     case 'dia-plega': { const k = b.dataset.k; diesPlegats.has(k) ? diesPlegats.delete(k) : diesPlegats.add(k); localStorage.setItem('coses.diesPlegats', JSON.stringify([...diesPlegats])); render(); break; }
-    case 'compra-plega': compraPlegada = !compraPlegada; localStorage.setItem('coses.compra', compraPlegada ? 'plegada' : ''); render(); if (!compraPlegada) $('#compra-in')?.focus(); break;
+    case 'compra-plega': compraPlegada = !compraPlegada; localStorage.setItem('coses.compra', compraPlegada ? 'plegada' : ''); render(); break;
     case 'hui-off': activarHui(false); break;
     case 'restaura': restaurar(id); break;
     case 'esborra': if (confirm('S\'esborrarà per sempre. Vols continuar?')) { abans(); S.fetes = S.fetes.filter(f => f.id !== id); desar(); render(); } break;
@@ -1113,6 +1135,7 @@ async function baixar(manual) {
     syncEstat = brut ? 'pendent' : 'ok';
     if (brut) pujar();
     if (manual) toast('Sincronitzat');
+    baixarHorari(manual);
   } catch (e) { syncEstat = 'error'; drive.error = e.message || String(e); desarDrive(); if (manual) toast('No s\'ha pogut connectar amb Drive'); }
   actualitzarSync();
 }
@@ -1137,6 +1160,60 @@ async function connectar(url, clau) {
     alert('No s\'ha pogut connectar: ' + (e.message || e) + '\n\nRevisa l\'enllaç i la clau.');
   }
 }
+/* ---------- Horari: imatges del Drive guardades al mòbil per a vore-les sense connexió ---------- */
+const LS_HORARI = 'coses.horari', CACHE_HORARI = 'coses-horari';
+let horari = (() => { try { return JSON.parse(localStorage.getItem(LS_HORARI)) || {versio:'', n:0, comprovat:0}; } catch (e) { return {versio:'', n:0, comprovat:0}; } })();
+let baixantHorari = false, horariUrls = null, horariZoom = false;
+function desarHorari() { localStorage.setItem(LS_HORARI, JSON.stringify(horari)); }
+async function baixarHorari(forcat) {
+  if (!drive.url || baixantHorari || !('caches' in window)) return false;
+  if (!forcat && horari.n && Date.now() - (horari.comprovat || 0) < 6 * 3600e3) return true;
+  baixantHorari = true;
+  try {
+    const j = await crida({accio:'horari', versio: horari.n ? horari.versio : ''});
+    if (!j.igual) {
+      const c = await caches.open(CACHE_HORARI);
+      for (const k of await c.keys()) await c.delete(k);
+      const pag = j.pagines || [];
+      for (let i = 0; i < pag.length; i++) {
+        const b = await (await fetch(pag[i])).blob();
+        await c.put(`horari-${i + 1}`, new Response(b, {headers: {'Content-Type': b.type}}));
+      }
+      horari.versio = j.versio || ''; horari.n = pag.length;
+      if (horariUrls) { horariUrls.forEach(u => URL.revokeObjectURL(u)); horariUrls = null; }
+    }
+    horari.comprovat = Date.now(); desarHorari();
+    if (vista.pantalla === 'horari') render();
+    return true;
+  } catch (e) { return false; } finally { baixantHorari = false; }
+}
+function rHorari() {
+  let h = `<div class="cap"><button class="bi" data-a="enrere" aria-label="Enrere">${I('back')}</button><h1>${I('horari')}Horari</h1>
+    ${horari.n ? `<button class="bi" data-a="horari-zoom" aria-label="${horariZoom ? 'Allunya' : 'Amplia'}">${I(horariZoom ? 'zout' : 'zin')}</button>` : ''}</div>`;
+  if (!horari.n) return h + `<div class="buit">Encara no tens l'horari guardat al mòbil. Es descarrega sol del teu Google Drive la primera vegada que l'app té connexió; després el pots vore sense internet.</div>
+    <button class="enllac" data-a="horari-baixa">${I('cloud')} Descarrega'l ara</button>`;
+  return h + `<div class="hor${horariZoom ? ' zoom' : ''}" id="hor">${Array.from({length: horari.n}, (_, i) => `<img alt="Horari, pàgina ${i + 1}" data-p="${i}">`).join('')}</div>
+    <p class="pista-sw">Toca la lupa per a ampliar-lo i mou-te amb el dit.</p>`;
+}
+async function omplirHorari() {
+  if (!horari.n) return;
+  if (!horariUrls) {
+    try {
+      const c = await caches.open(CACHE_HORARI), urls = [];
+      for (let i = 1; i <= horari.n; i++) {
+        const r = await c.match(`horari-${i}`);
+        if (!r) throw new Error('falta');
+        urls.push(URL.createObjectURL(await r.blob()));
+      }
+      horariUrls = urls;
+    } catch (e) {
+      // S'han esborrat del mòbil: es tornaran a descarregar amb connexió.
+      horari = {versio:'', n:0, comprovat:0}; desarHorari(); render(); baixarHorari(true); return;
+    }
+  }
+  document.querySelectorAll('#hor img').forEach(im => { im.src = horariUrls[+im.dataset.p]; });
+}
+
 window.addEventListener('online', () => pujar());
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') { netejar(); render(); baixar(); }
