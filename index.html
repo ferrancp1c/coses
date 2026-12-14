@@ -32,6 +32,9 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .cap h1{flex:1;font-size:24px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
 .cap h1 .ico{color:var(--cf)}
 .data-avui{font-size:13px;color:var(--tx2)}
+.cap.ini{gap:0}
+.cap.ini h1{white-space:nowrap}
+.cap.ini .bi{width:37px}
 .bi{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 .bi:active{background:var(--vora)}
 .bi.petit{width:34px;height:34px}
@@ -47,13 +50,8 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--tx)}
 .targetes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tg{background:var(--cb);color:var(--ct);border-radius:20px;padding:14px;min-height:84px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .tg.ample{grid-column:1/-1}
-.horari-b{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:13px 16px;border-radius:16px;background:var(--sup);color:var(--tx);text-decoration:none;font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
-.horari-b span{flex:1}
-.horari-b svg:first-child{color:#185FA5}
-.horari-b svg:last-child{width:17px;height:17px;opacity:.45}
-.horari-b:active{transform:scale(.98)}
-.hor{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
-.hor img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;margin:0 0 12px;min-height:60px}
+.hor{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:2px 16px}
+.hor img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;margin:0 0 14px;min-height:60px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .hor.zoom img{width:230%;max-width:none}
 .tg .nom{font-weight:600;font-size:17px;margin-top:auto}
 .tg .n{font-size:30px;font-weight:700;line-height:1;margin-top:auto}
@@ -266,7 +264,6 @@ const ICONES = {
   hourglass:'<path d="M6.5 3h11M6.5 21h11M7.5 3v2.5c0 3 4.5 4 4.5 6.5s-4.5 3.5-4.5 6.5V21M16.5 3v2.5c0 3-4.5 4-4.5 6.5s4.5 3.5 4.5 6.5V21"/>',
   menjar:'<path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18M17 21V3c-2 1.5-3.2 4-3.2 7.5H17"/>',
   horari:'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>',
-  chev:'<path d="M9 5l7 7-7 7"/>',
   zin:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/>',
   zout:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>',
   cart:'<circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/>',
@@ -417,8 +414,9 @@ function render() {
 /* ---------- Inici ---------- */
 function rInici() {
   const d = new Date();
-  let h = `<div class="cap"><div style="flex:1"><div class="data-avui">${DL[d.getDay()]}, ${d.getDate()} ${deMes(d.getMonth())}</div><h1>Les meues coses</h1></div>
+  let h = `<div class="cap ini"><div style="flex:1;min-width:0"><div class="data-avui">${DL[d.getDay()]}, ${d.getDate()} ${deMes(d.getMonth())}</div><h1>Les meues coses</h1></div>
     ${botoSync()}
+    <button class="bi" data-a="horari" aria-label="Horari de la uni">${I('horari')}</button>
     <button class="bi" data-a="cerca" aria-label="Cerca">${I('search')}</button>
     <button class="bi" data-a="ajustos" aria-label="Ajustos">${I('adjust')}</button></div>`;
   if (S.huiActiu) h += rHuiInici();
@@ -429,7 +427,6 @@ function rInici() {
     h += `<div class="despres">${px.slice(1).map(q => { const qd = parseD(q.data); return `<button class="dp" data-a="obrir" data-id="${q.id}"><span class="dpd">${qd.getDate()} ${MESOS_C[qd.getMonth()]}</span><span>${esc(q.t)}</span></button>`; }).join('')}</div>`;
   }
   h += `<div class="targetes">${['pendent','carteia','calendari','llarg'].map(k => rTargeta(k)).join('')}${S.menjarsActiu ? rTargeta('menjars', true) : ''}</div>`;
-  h += `<button class="horari-b" data-a="horari">${I('horari')}<span>Horari de la uni</span>${I('chev')}</button>`;
   if (!S.huiActiu) h += `<button class="enllac" data-a="hui-on">${I('sun')} Activa la carpeta Hui</button>`;
   if (!S.menjarsActiu) h += `<button class="enllac" data-a="menjars-on" style="margin-top:0">${I('menjar')} Activa la carpeta Menjars</button>`;
   return h;
